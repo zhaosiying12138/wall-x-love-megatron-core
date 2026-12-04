@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]          # PEP 639 license expression
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wall-x-love-mcore"
+version = "1.0.0"
+description = "Training wall-oss-0.5 (a vision-language-action model) on Megatron-Core: a controlled, single-GPU measurement against its upstream trainer"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+# The exact, tested package set is requirements/torch-<major.minor>.txt (installed by scripts/build_env.sh with
+# --no-deps); this list only names the direct runtime dependencies.
+dependencies = [
+    "megatron-core==0.20.1",
+    "emerging-optimizers==0.3.0",      # Megatron-Core's Muon backend
+    "transformers>=5.0",
+    "safetensors",
+    "PyYAML",
+    "av>=12",
+]
+
+[project.urls]
+Homepage = "https://github.com/zhaosiying12138/wall-x-love-megatron-core"
+Issues = "https://github.com/zhaosiying12138/wall-x-love-megatron-core/issues"
+
+[tool.setuptools]
+packages = ["wall_mcore"]
