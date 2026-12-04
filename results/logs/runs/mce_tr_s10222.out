@@ -1,0 +1,54 @@
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/megatron/core/transformer/transformer_config.py:3458: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.
+  warnings.warn(
+[converter] loaded 110 tensors; uninitialised: []
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+WARNING:DotProductAttention:flash-attn v4 may provide important feature support or performance improvement. Please install flash-attn v4 by 
+pip install flash-attn-4==4.0.0b33 nvidia-cutlass-dsl[cu13]==4.8.0
+[mce_tr_s10222] step 20/400 loss 1.2532 t=9.3s
+[mce_tr_s10222] step 40/400 loss 0.5968 t=15.8s
+[mce_tr_s10222] step 60/400 loss 0.7801 t=22.4s
+[mce_tr_s10222] step 80/400 loss 0.9273 t=28.9s
+[mce_tr_s10222] step 100/400 loss 0.4142 t=35.5s
+[mce_tr_s10222] step 120/400 loss 0.3239 t=42.2s
+[mce_tr_s10222] step 140/400 loss 0.3065 t=48.8s
+[mce_tr_s10222] step 160/400 loss 0.3233 t=55.5s
+[mce_tr_s10222] step 180/400 loss 0.1794 t=62.1s
+[mce_tr_s10222] step 200/400 loss 0.1472 t=68.7s
+[mce_tr_s10222] step 220/400 loss 0.2144 t=75.4s
+[mce_tr_s10222] step 240/400 loss 0.2721 t=82.0s
+[mce_tr_s10222] step 260/400 loss 0.1527 t=88.6s
+[mce_tr_s10222] step 280/400 loss 0.2637 t=95.1s
+[mce_tr_s10222] step 300/400 loss 0.1758 t=101.8s
+[mce_tr_s10222] step 320/400 loss 0.1719 t=108.4s
+[mce_tr_s10222] step 340/400 loss 0.2099 t=115.0s
+[mce_tr_s10222] step 360/400 loss 0.1761 t=121.5s
+[mce_tr_s10222] step 380/400 loss 0.2696 t=128.2s
+[mce_tr_s10222] step 400/400 loss 0.2371 t=135.1s
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+[mce_tr_s10222] phaseA median 331.3 ms/step (min 323.4) | phaseB 332.5 ms/step | 48.30 samples/s | 11651 LM tok/s | peak 14.22 GiB | kernels/step 7593 | sm 2351 MHz 154 W 77C
+[harness] wrote results/mce_tr_s10222.json
+[rank0]:[W1202 06:41:12.984998650 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

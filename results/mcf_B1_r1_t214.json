@@ -1,0 +1,333 @@
+{
+ "tag": "mcf_B1_r1_t214",
+ "impl": "mcore",
+ "rank": 0,
+ "world_size": 1,
+ "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+ "build_s": 10.21326231956482,
+ "info": {
+  "optimizer": "ChainedOptimizer",
+  "T_bud": 256,
+  "grad_accum": 1,
+  "micro_batch": 1,
+  "n_params": 783891712,
+  "lm_layers": 4,
+  "vit_layers": 4,
+  "tp": 1,
+  "resolution": {
+   "face_view": 256,
+   "right_wrist_view": 256
+  },
+  "lr": 5e-05,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "wd": 1e-08,
+  "clip": 1.0,
+  "cuda_graph": "full",
+  "recompute": null,
+  "fp8": null
+ },
+ "args": {
+  "impl": "mcore",
+  "tag": "mcf_B1_r1_t214",
+  "yaml": "/home/zhaosiying/codebase/wall-mcore/configs/wallx_libero_T4.yaml",
+  "warmup": 8,
+  "steps": 30,
+  "prof_steps": 2,
+  "train_steps": 0,
+  "micro_batch": 1,
+  "grad_accum": 1,
+  "num_workers": null,
+  "out": "results/mcf_B1_r1_t214.json",
+  "trace": null,
+  "no_metrics": false,
+  "seed": 1234,
+  "optimizer": "adam",
+  "muon_lr": 0.004,
+  "cuda_graph": "full",
+  "graph_warmup": 3,
+  "recompute": null,
+  "recompute_modules": "core_attn,mlp",
+  "tp": 1,
+  "sp": false,
+  "T_bud": null,
+  "static": false,
+  "cpu_offload": false,
+  "optimizer_cuda_graph": false,
+  "attention_backend": "auto",
+  "lm_layers": 4,
+  "vit_layers": 4,
+  "lr": null,
+  "ckpt": null,
+  "resolution": null,
+  "action_horizon": null,
+  "bf16_grads": false,
+  "fp8": false,
+  "fp8_recipe": "delayed",
+  "shared_gpu": false,
+  "backend": "auto",
+  "stretch_prompt": null,
+  "wallx_optimizer": null,
+  "padding_side": null,
+  "wallx_recompute": false,
+  "wallx_selective_recompute": false,
+  "wallx_cpu_offload": false
+ },
+ "torch": "2.14.1+cu130",
+ "bench": {
+  "label": "mcf_B1_r1_t214",
+  "mem_after_warmup": {
+   "peak_alloc_gib": 13.98740291595459,
+   "peak_reserved_gib": 14.1328125
+  },
+  "mem_peak_phaseA": {
+   "peak_alloc_gib": 13.296828746795654,
+   "peak_reserved_gib": 14.1328125
+  },
+  "mem_peak_phaseB": {
+   "peak_alloc_gib": 13.296828746795654,
+   "peak_reserved_gib": 14.1328125
+  },
+  "telemetry": {
+   "n": 29,
+   "sm_mhz": {
+    "mean": 2234.0344827586205,
+    "min": 1590.0,
+    "max": 2655.0
+   },
+   "power_w": {
+    "mean": 105.38,
+    "min": 23.86,
+    "max": 164.64
+   },
+   "temp_c": {
+    "mean": 56.44827586206897,
+    "min": 52.0,
+    "max": 61.0
+   },
+   "util_pct": {
+    "mean": 59.51724137931034,
+    "min": 0.0,
+    "max": 95.0
+   },
+   "mem_used_mib": {
+    "mean": 13711.724137931034,
+    "min": 8400.0,
+    "max": 16186.0
+   }
+  },
+  "phaseA_step_s": {
+   "n": 30,
+   "mean": 0.08031601003337224,
+   "median": 0.07977790150016517,
+   "min": 0.07851313599894638,
+   "max": 0.08469941499970446,
+   "p05": 0.0788336680016073,
+   "p95": 0.08446309700048005
+  },
+  "phaseA_step_s_list": [
+   0.07927596300032747,
+   0.08459516400034772,
+   0.07946683500085783,
+   0.0806799450001563,
+   0.07931087399992975,
+   0.08048401400083094,
+   0.08169082899985369,
+   0.0791660029990453,
+   0.08080959799917764,
+   0.08091992499976186,
+   0.07851313599894638,
+   0.07971625400023186,
+   0.07978411000112828,
+   0.07942070699937176,
+   0.07903806399917812,
+   0.08469941499970446,
+   0.07963697100058198,
+   0.0795314770002733,
+   0.08013245799884317,
+   0.07948672400016221,
+   0.08052821199999016,
+   0.07913714900132618,
+   0.0788336680016073,
+   0.08018666899988602,
+   0.07926616499935335,
+   0.0806010989999777,
+   0.07977234200006933,
+   0.08054997299950628,
+   0.07978346100026101,
+   0.08446309700048005
+  ],
+  "phaseB_total_s": 2.419632188999458,
+  "phaseB_step_s": 0.08065440629998193,
+  "profile": {
+   "steps": 2,
+   "kernel_launches_per_step": 1953.0,
+   "kernel_time_ms_per_step": 105.21958899999987,
+   "launch_cpu_ms_per_step": 2.0107929999999925,
+   "by_category": {
+    "elementwise": {
+     "count": 2962,
+     "time_us": 50510.89599999986,
+     "time_us_per_step": 25255.44799999993
+    },
+    "memcpy": {
+     "count": 206,
+     "time_us": 493.8829999999207,
+     "time_us_per_step": 246.94149999996034
+    },
+    "other": {
+     "count": 308,
+     "time_us": 135264.731,
+     "time_us_per_step": 67632.3655
+    },
+    "gemm": {
+     "count": 334,
+     "time_us": 23087.564999999995,
+     "time_us_per_step": 11543.782499999998
+    },
+    "attention": {
+     "count": 96,
+     "time_us": 1082.1029999999864,
+     "time_us_per_step": 541.0514999999932
+    }
+   },
+   "top_kernels": [
+    {
+     "name": "Optimizer.step#FusedAdam.step",
+     "count_per_step": 1.0,
+     "time_ms_per_step": 29.738379999999996
+    },
+    {
+     "name": "void multi_tensor_apply_kernel<TensorListMetadata<4, false>, transformer_engine::multi_tensor_adam::AdamFunctor<float, f",
+     "count_per_step": 40.0,
+     "time_ms_per_step": 29.635773499999992
+    },
+    {
+     "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffse",
+     "count_per_step": 100.0,
+     "time_ms_per_step": 8.182176500000002
+    },
+    {
+     "name": "void multi_tensor_apply_kernel<TensorListMetadata<2, false>, transformer_engine::multi_tensor_scale::ScalePtrFunctor<flo",
+     "count_per_step": 38.0,
+     "time_ms_per_step": 8.050518499999983
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambd",
+     "count_per_step": 228.0,
+     "time_ms_per_step": 5.853782500000039
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at",
+     "count_per_step": 58.0,
+     "time_ms_per_step": 3.7852450000000015
+    },
+    {
+     "name": "void multi_tensor_apply_kernel<TensorListMetadata<1, false>, transformer_engine::multi_tensor_l2norm::L2NormFunctor<floa",
+     "count_per_step": 38.0,
+     "time_ms_per_step": 3.7152135000000164
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_64x3_tn_align8>(cutlass_80_tensorop_bf16_s168",
+     "count_per_step": 16.0,
+     "time_ms_per_step": 2.2909400000000004
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nt_align8>(cutlass_80_tensorop_bf16_s16",
+     "count_per_step": 8.0,
+     "time_ms_per_step": 1.722751500000013
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_64x3_nn_align8>(cutlass_80_tensorop_bf16_s168",
+     "count_per_step": 11.0,
+     "time_ms_per_step": 1.4469300000000058
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s1681",
+     "count_per_step": 16.0,
+     "time_ms_per_step": 1.3061639999999735
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8>(cutlass_80_tensorop_bf16_s1681",
+     "count_per_step": 16.0,
+     "time_ms_per_step": 1.0240864999999886
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>",
+     "count_per_step": 83.0,
+     "time_ms_per_step": 0.8410300000000179
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s1681",
+     "count_per_step": 11.0,
+     "time_ms_per_step": 0.7895135000000182
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16",
+     "count_per_step": 4.0,
+     "time_ms_per_step": 0.6710660000000007
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_nn_align8>(cutlass_80_tensorop_bf16_s1681",
+     "count_per_step": 4.0,
+     "time_ms_per_step": 0.6123454999999994
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bgradb_bf16_128x128_32x5_nt_align8>(cutlass_80_tensorop_bf16_s",
+     "count_per_step": 8.0,
+     "time_ms_per_step": 0.5061385000000064
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s1681",
+     "count_per_step": 4.0,
+     "time_ms_per_step": 0.3755494999999937
+    },
+    {
+     "name": "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_2_64x64x128_1x4x1_cga1x1x1_kernel0_0",
+     "count_per_step": 8.0,
+     "time_ms_per_step": 0.30860499999999047
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, f",
+     "count_per_step": 103.0,
+     "time_ms_per_step": 0.2826525000000393
+    },
+    {
+     "name": "triton_poi_fused_add_cat_mul_rsub_sigmoid_silu_split_0",
+     "count_per_step": 11.0,
+     "time_ms_per_step": 0.23772599999998964
+    },
+    {
+     "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}:",
+     "count_per_step": 94.0,
+     "time_ms_per_step": 0.23689200000001712
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf1",
+     "count_per_step": 16.0,
+     "time_ms_per_step": 0.2209569999999867
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>, fa",
+     "count_per_step": 97.0,
+     "time_ms_per_step": 0.1851549999999679
+    },
+    {
+     "name": "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_1_64x64x128_4x1x1_cga1x1x1_kernel0_0",
+     "count_per_step": 8.0,
+     "time_ms_per_step": 0.18151949999999853
+    }
+   ],
+   "host_memcpys_per_step": 129.0
+  }
+ },
+ "work": {
+  "text_tokens": 235,
+  "vit_patches": 648,
+  "samples": 1,
+  "pad_fraction": 0.0
+ },
+ "stretch": []
+}

@@ -1,0 +1,111 @@
+2026-12-02 10:08:18,089 - [rank0] - INFO - seed 10222
+2026-12-02 10:08:18,361 - [rank0] - INFO - Loaded LeRobot normalizers from /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_norm_stats.json with dataset key /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+2026-12-02 10:08:19,220 - [rank0] - INFO - processor vocab size: 151667
+2026-12-02 10:08:19,220 - [rank0] - INFO - num added tokens to processor: 2
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+2026-12-02 10:08:24,649 - [rank0] - INFO - *** model attention implementation: flash_attention_2 ***
+2026-12-02 10:08:24,649 - [rank0] - INFO - *** model.visual attention implementation: flash_attention_2 ***
+2026-12-02 10:08:25,661 - [rank0] - INFO - Loading model from safetensors: /home/zhaosiying/codebase/wall-mcore/weights/wall-oss-0.5-T4/model.safetensors
+2026-12-02 10:08:25,663 - [rank0] - INFO - The weights is fused, skipping conversion.
+2026-12-02 10:08:25,663 - [rank0] - INFO - resize_token_embeddings from 151667 to 155765 to match checkpoint (model.embed_tokens.weight)
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+2026-12-02 10:08:28,897 - [rank0] - INFO - err in load model: _IncompatibleKeys(missing_keys=['lm_head.weight', 'action_preprocessor.normalizer_action.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_action.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops'], unexpected_keys=[])
+2026-12-02 10:08:28,909 - [rank0] - INFO - FSDP mode: all params fp32, MixedPrecision handles bf16 compute
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 10:08:29.959379230 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/zhaosiying/codebase/wall-mcore/wall_mcore/bench.py", line 147, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/zhaosiying/codebase/wall-mcore/wall_mcore/bench.py", line 125, in main
+[rank0]:     res["bench"] = harness.measure(r.step, warmup=a.warmup, steps=a.steps, prof_steps=a.prof_steps,
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/codebase/wall-mcore/wall_mcore/harness.py", line 133, in measure
+[rank0]:     step_fn()
+[rank0]:   File "/home/zhaosiying/codebase/wall-mcore/wall_mcore/runners.py", line 369, in step
+[rank0]:     batches.append(self.micro())
+[rank0]:                    ^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/codebase/wall-mcore/wall_mcore/runners.py", line 352, in micro
+[rank0]:     outputs = t.adapter.forward(t.model, batch, global_step=t.global_step)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/codebase/wall-x/wall_x/trainer/adapters/vla_model_adapter.py", line 261, in forward
+[rank0]:     return model(**batch, mode=mode)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1882, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1830, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/codebase/wall-x/wall_x/model/qact/qwen2_5/modeling_qwen2_5_vl_act.py", line 2384, in forward
+[rank0]:     return self.train_step_forward(use_cache=False, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/codebase/wall-x/wall_x/model/qact/qwen2_5/modeling_qwen2_5_vl_act.py", line 1459, in train_step_forward
+[rank0]:     logits = self.lm_head(hidden_states.to(_lm_dtype))
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: CUDA driver error: device not ready
+E1202 10:09:19.043000 2798079 torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 0 (pid: 2798093) of binary: /home/zhaosiying/venvs/wallmcore/bin/python
+Traceback (most recent call last):
+  File "/home/zhaosiying/venvs/wallmcore/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+wall_mcore.bench FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_10:09:19
+  host      : Admin.localdomain
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2798093)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

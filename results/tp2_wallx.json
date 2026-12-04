@@ -1,0 +1,295 @@
+{
+ "tag": "tp2_wallx",
+ "impl": "wallx",
+ "rank": 0,
+ "world_size": 2,
+ "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+ "build_s": 22.802825689315796,
+ "info": {
+  "optimizer": "AdamW",
+  "grad_accum": 1,
+  "micro_batch": 4,
+  "n_params": 792284520,
+  "lr": 5e-05
+ },
+ "args": {
+  "impl": "wallx",
+  "tag": "tp2_wallx",
+  "yaml": "/home/zhaosiying/codebase/wall-mcore/configs/wallx_libero_T4.yaml",
+  "warmup": 1,
+  "steps": 3,
+  "prof_steps": 1,
+  "train_steps": 1,
+  "micro_batch": 4,
+  "grad_accum": 1,
+  "num_workers": null,
+  "out": "results/tp2_wallx.json",
+  "trace": null,
+  "no_metrics": false,
+  "seed": 1234,
+  "optimizer": "adam",
+  "muon_lr": 0.004,
+  "cuda_graph": null,
+  "graph_warmup": 3,
+  "recompute": null,
+  "recompute_modules": "core_attn,mlp",
+  "tp": 1,
+  "sp": false,
+  "T_bud": null,
+  "static": false,
+  "cpu_offload": false,
+  "optimizer_cuda_graph": false,
+  "attention_backend": "auto",
+  "lm_layers": 4,
+  "vit_layers": 4,
+  "lr": null,
+  "ckpt": null,
+  "resolution": null,
+  "action_horizon": null,
+  "bf16_grads": false,
+  "shared_gpu": true,
+  "backend": "gloo",
+  "stretch_prompt": null,
+  "wallx_optimizer": null,
+  "padding_side": null,
+  "wallx_recompute": false,
+  "wallx_selective_recompute": false,
+  "wallx_cpu_offload": false
+ },
+ "torch": "2.10.0+cu130",
+ "train": [
+  {
+   "step": 1,
+   "loss": 0.9377013444900513,
+   "t": 7.92776346206665,
+   "step_s": 7.927763114974368
+  }
+ ],
+ "bench": {
+  "label": "tp2_wallx",
+  "mem_after_warmup": {
+   "peak_alloc_gib": 8.083375930786133,
+   "peak_reserved_gib": 11.734375
+  },
+  "mem_peak_phaseA": {
+   "peak_alloc_gib": 8.077497005462646,
+   "peak_reserved_gib": 12.33984375
+  },
+  "mem_peak_phaseB": {
+   "peak_alloc_gib": 8.078672885894775,
+   "peak_reserved_gib": 12.359375
+  },
+  "telemetry": {
+   "n": 2867,
+   "sm_mhz": {
+    "mean": 246.96616672479945,
+    "min": 172.0,
+    "max": 2797.0
+   },
+   "power_w": {
+    "mean": 22.83833972793861,
+    "min": 10.9,
+    "max": 60.16
+   },
+   "temp_c": {
+    "mean": 46.950470875479596,
+    "min": 0.0,
+    "max": 54.0
+   },
+   "util_pct": {
+    "mean": 10.884199511684688,
+    "min": 0.0,
+    "max": 100.0
+   },
+   "mem_used_mib": {
+    "mean": 23938.396581792815,
+    "min": 20655.0,
+    "max": 24031.0
+   }
+  },
+  "phaseA_step_s": {
+   "n": 3,
+   "mean": 144.52998011968643,
+   "median": 150.4385898699984,
+   "min": 132.5543442920316,
+   "max": 150.59700619702926,
+   "p05": 132.5543442920316,
+   "p95": 150.4385898699984
+  },
+  "phaseA_step_s_list": [
+   132.5543442920316,
+   150.59700619702926,
+   150.4385898699984
+  ],
+  "phaseB_total_s": 451.40929383103503,
+  "phaseB_step_s": 150.469764610345,
+  "profile": {
+   "steps": 1,
+   "kernel_launches_per_step": 3080.0,
+   "kernel_time_ms_per_step": 51913.37042199967,
+   "launch_cpu_ms_per_step": 22.046148000257418,
+   "by_category": {
+    "other": {
+     "count": 541,
+     "time_us": 6569735.550999843,
+     "time_us_per_step": 6569735.550999843
+    },
+    "memcpy": {
+     "count": 746,
+     "time_us": 561872.7790000138,
+     "time_us_per_step": 561872.7790000138
+    },
+    "elementwise": {
+     "count": 1499,
+     "time_us": 22018858.82999982,
+     "time_us_per_step": 22018858.82999982
+    },
+    "gemm": {
+     "count": 222,
+     "time_us": 74845.37199999951,
+     "time_us_per_step": 74845.37199999951
+    },
+    "attention": {
+     "count": 72,
+     "time_us": 22688057.889999993,
+     "time_us_per_step": 22688057.889999993
+    }
+   },
+   "top_kernels": [
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.0.post_attention_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 3040.5485529999883
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.1.post_attention_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2900.114694000006
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.0.input_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2857.0457970000057
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.2.post_attention_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2805.9476110000014
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.3.input_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2805.8486709999966
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.1.input_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2803.498225999996
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.3.post_attention_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2801.097842
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.1.post_attention_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2793.0791129999907
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.3.post_attention_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2791.727506999999
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.2.input_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2790.585151000023
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.2.post_attention_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2788.4251220000087
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.0.post_attention_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2766.3148879999967
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.0.input_layernorms.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2672.752897000015
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.1.input_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2654.941868000001
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.2.input_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2638.122993000001
+    },
+    {
+     "name": "FSDP::post_backward_reduce (visual.blocks.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2575.205365999982
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.3.input_layernorms.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2570.5623509999887
+    },
+    {
+     "name": "FSDP::post_backward_reduce (action_preprocessor.propri_proj)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 2093.1608769999893
+    },
+    {
+     "name": "FSDP::post_backward_reduce",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 620.4165659999996
+    },
+    {
+     "name": "Memcpy HtoD (Pinned -> Device)",
+     "count_per_step": 279.0,
+     "time_ms_per_step": 419.9483019999914
+    },
+    {
+     "name": "gloo:all_gather",
+     "count_per_step": 64.0,
+     "time_ms_per_step": 275.77789399997283
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.0)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 171.31403899998963
+    },
+    {
+     "name": "gloo:all_reduce",
+     "count_per_step": 44.0,
+     "time_ms_per_step": 143.84333799996227
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.3)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 136.53872599999607
+    },
+    {
+     "name": "FSDP::post_backward_reduce (model.layers.1)",
+     "count_per_step": 3.0,
+     "time_ms_per_step": 133.92167300000787
+    }
+   ],
+   "host_memcpys_per_step": 1412.0
+  }
+ },
+ "work": {
+  "text_tokens": 948,
+  "vit_patches": 2592,
+  "samples": 4,
+  "pad_fraction": 0.008368200836820106
+ },
+ "stretch": []
+}

@@ -1,0 +1,33 @@
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/transformer/transformer_config.py:3458: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.
+  warnings.warn(
+[converter] loaded 110 tensors; uninitialised: []
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+[mc_muon_tr_t214] step 20/400 loss 0.4360 t=16.6s
+[mc_muon_tr_t214] step 40/400 loss 0.3552 t=29.7s
+[mc_muon_tr_t214] step 60/400 loss 0.2207 t=42.9s
+[mc_muon_tr_t214] step 80/400 loss 0.1845 t=56.1s
+[mc_muon_tr_t214] step 100/400 loss 0.2361 t=69.2s
+[mc_muon_tr_t214] step 120/400 loss 0.1311 t=82.5s
+[mc_muon_tr_t214] step 140/400 loss 0.2136 t=95.7s
+[mc_muon_tr_t214] step 160/400 loss 0.1923 t=108.9s
+[mc_muon_tr_t214] step 180/400 loss 0.2268 t=122.1s
+[mc_muon_tr_t214] step 200/400 loss 0.1456 t=135.3s
+[mc_muon_tr_t214] step 220/400 loss 0.0689 t=148.6s
+[mc_muon_tr_t214] step 240/400 loss 0.0805 t=161.8s
+[mc_muon_tr_t214] step 260/400 loss 0.1278 t=175.0s
+[mc_muon_tr_t214] step 280/400 loss 0.2014 t=188.3s
+[mc_muon_tr_t214] step 300/400 loss 0.2093 t=201.7s
+[mc_muon_tr_t214] step 320/400 loss 0.1789 t=215.0s
+[mc_muon_tr_t214] step 340/400 loss 0.1897 t=228.2s
+[mc_muon_tr_t214] step 360/400 loss 0.1720 t=241.6s
+[mc_muon_tr_t214] step 380/400 loss 0.2414 t=255.1s
+[mc_muon_tr_t214] step 400/400 loss 0.2861 t=268.4s
+USDT:2026-12-02 14:51:21 2192959:2192959 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 14:51:23 2192959:2192959 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[mc_muon_tr_t214] phaseA median 665.1 ms/step (min 658.1) | phaseB 666.0 ms/step | 24.06 samples/s | 5804 LM tok/s | peak 12.51 GiB | kernels/step 9688 | sm 2366 MHz 167 W 81C
+[harness] wrote results/mc_muon_tr_t214.json

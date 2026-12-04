@@ -1,0 +1,15 @@
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/transformer/transformer_config.py:3458: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.
+  warnings.warn(
+[converter] loaded 110 tensors; uninitialised: []
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+USDT:2026-12-02 13:50:27 1344396:1344396 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 13:50:27 1344396:1344396 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[mcf_B1_r1_t214] phaseA median 79.8 ms/step (min 78.5) | phaseB 80.7 ms/step | 12.53 samples/s | 2946 LM tok/s | peak 13.30 GiB | kernels/step 1953 | sm 2234 MHz 105 W 61C
+[harness] wrote results/mcf_B1_r1_t214.json

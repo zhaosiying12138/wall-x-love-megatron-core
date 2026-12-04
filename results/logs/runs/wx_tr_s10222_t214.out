@@ -1,0 +1,43 @@
+2026-12-02 14:17:47,842 - [rank0] - INFO - seed 10222
+2026-12-02 14:17:48,366 - [rank0] - INFO - Loaded LeRobot normalizers from /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_norm_stats.json with dataset key /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+2026-12-02 14:17:49,199 - [rank0] - INFO - processor vocab size: 151667
+2026-12-02 14:17:49,199 - [rank0] - INFO - num added tokens to processor: 2
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+2026-12-02 14:17:54,729 - [rank0] - INFO - *** model attention implementation: flash_attention_2 ***
+2026-12-02 14:17:54,729 - [rank0] - INFO - *** model.visual attention implementation: flash_attention_2 ***
+2026-12-02 14:17:56,256 - [rank0] - INFO - Loading model from safetensors: /home/zhaosiying/codebase/wall-mcore/weights/wall-oss-0.5-T4/model.safetensors
+2026-12-02 14:17:56,257 - [rank0] - INFO - The weights is fused, skipping conversion.
+2026-12-02 14:17:56,257 - [rank0] - INFO - resize_token_embeddings from 151667 to 155765 to match checkpoint (model.embed_tokens.weight)
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+2026-12-02 14:17:59,418 - [rank0] - INFO - err in load model: _IncompatibleKeys(missing_keys=['lm_head.weight', 'action_preprocessor.normalizer_action.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_action.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops'], unexpected_keys=[])
+2026-12-02 14:17:59,444 - [rank0] - INFO - FSDP mode: all params fp32, MixedPrecision handles bf16 compute
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 14:18:01.821335611 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+WARNING:wall_x.model.core.attention.joint:The input hidden states seems to be silently casted in float32, this might be related to the fact you have upcasted embedding or layer norm layers in float32. We will cast back the input in torch.bfloat16.
+[wx_tr_s10222_t214] step 20/400 loss 0.9360 t=14.8s
+[wx_tr_s10222_t214] step 40/400 loss 1.0488 t=26.4s
+[wx_tr_s10222_t214] step 60/400 loss 0.8356 t=37.8s
+[wx_tr_s10222_t214] step 80/400 loss 0.8716 t=49.4s
+[wx_tr_s10222_t214] step 100/400 loss 0.4743 t=61.0s
+[wx_tr_s10222_t214] step 120/400 loss 0.2630 t=72.6s
+[wx_tr_s10222_t214] step 140/400 loss 0.2919 t=84.1s
+[wx_tr_s10222_t214] step 160/400 loss 0.3213 t=95.8s
+[wx_tr_s10222_t214] step 180/400 loss 0.1609 t=107.4s
+[wx_tr_s10222_t214] step 200/400 loss 0.2320 t=119.1s
+[wx_tr_s10222_t214] step 220/400 loss 0.1364 t=130.8s
+[wx_tr_s10222_t214] step 240/400 loss 0.1721 t=142.5s
+[wx_tr_s10222_t214] step 260/400 loss 0.1760 t=154.2s
+[wx_tr_s10222_t214] step 280/400 loss 0.2588 t=165.8s
+[wx_tr_s10222_t214] step 300/400 loss 0.1517 t=177.4s
+[wx_tr_s10222_t214] step 320/400 loss 0.2238 t=189.1s
+[wx_tr_s10222_t214] step 340/400 loss 0.1486 t=200.6s
+[wx_tr_s10222_t214] step 360/400 loss 0.2457 t=212.3s
+[wx_tr_s10222_t214] step 380/400 loss 0.1202 t=224.2s
+[wx_tr_s10222_t214] step 400/400 loss 0.2407 t=236.0s
+USDT:2026-12-02 14:22:41 496:496 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 14:22:43 496:496 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[wx_tr_s10222_t214] phaseA median 583.7 ms/step (min 567.4) | phaseB 585.0 ms/step | 27.41 samples/s | 6613 LM tok/s | peak 13.78 GiB | kernels/step 13623 | sm 2390 MHz 149 W 79C
+[harness] wrote results/wx_tr_s10222_t214.json

@@ -1,0 +1,23 @@
+2026-12-02 13:11:14,657 - [rank0] - INFO - seed 10222
+2026-12-02 13:11:14,952 - [rank0] - INFO - Loaded LeRobot normalizers from /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_norm_stats.json with dataset key /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+2026-12-02 13:11:15,780 - [rank0] - INFO - processor vocab size: 151667
+2026-12-02 13:11:15,781 - [rank0] - INFO - num added tokens to processor: 2
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+2026-12-02 13:11:21,314 - [rank0] - INFO - *** model attention implementation: flash_attention_2 ***
+2026-12-02 13:11:21,314 - [rank0] - INFO - *** model.visual attention implementation: flash_attention_2 ***
+2026-12-02 13:11:22,321 - [rank0] - INFO - Loading model from safetensors: /home/zhaosiying/codebase/wall-mcore/weights/wall-oss-0.5-T4/model.safetensors
+2026-12-02 13:11:22,322 - [rank0] - INFO - The weights is fused, skipping conversion.
+2026-12-02 13:11:22,322 - [rank0] - INFO - resize_token_embeddings from 151667 to 155765 to match checkpoint (model.embed_tokens.weight)
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+2026-12-02 13:11:25,521 - [rank0] - INFO - err in load model: _IncompatibleKeys(missing_keys=['lm_head.weight', 'action_preprocessor.normalizer_action.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_action.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops'], unexpected_keys=[])
+2026-12-02 13:11:25,527 - [rank0] - INFO - FSDP mode: all params fp32, MixedPrecision handles bf16 compute
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 13:11:27.859161785 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+WARNING:wall_x.model.core.attention.joint:The input hidden states seems to be silently casted in float32, this might be related to the fact you have upcasted embedding or layer norm layers in float32. We will cast back the input in torch.bfloat16.
+USDT:2026-12-02 13:11:42 300312:300312 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 13:11:43 300312:300312 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[wx_B1_r2_t214] phaseA median 140.0 ms/step (min 134.4) | phaseB 148.0 ms/step | 7.14 samples/s | 1749 LM tok/s | peak 13.34 GiB | kernels/step 2932 | sm 2415 MHz 113 W 62C
+[harness] wrote results/wx_B1_r2_t214.json

@@ -1,0 +1,18 @@
+{
+ "K1": {
+  "rel_err_bf16_accum": 0.001661114688202722,
+  "rel_err_fp32_accum_of_bf16_grads": 0.001661114688202722
+ },
+ "K4": {
+  "rel_err_bf16_accum": 0.002438373861486768,
+  "rel_err_fp32_accum_of_bf16_grads": 0.001018759383278399
+ },
+ "K16": {
+  "rel_err_bf16_accum": 0.0032932590260200075,
+  "rel_err_fp32_accum_of_bf16_grads": 0.0005016730013814925
+ },
+ "K64": {
+  "rel_err_bf16_accum": 0.0060538862984952585,
+  "rel_err_fp32_accum_of_bf16_grads": 0.000249399074541079
+ }
+}

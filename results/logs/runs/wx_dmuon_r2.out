@@ -1,0 +1,52 @@
+2026-12-02 06:25:39,317 - [rank0] - INFO - seed 10222
+2026-12-02 06:25:39,580 - [rank0] - INFO - Loaded LeRobot normalizers from /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_norm_stats.json with dataset key /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+2026-12-02 06:25:40,392 - [rank0] - INFO - processor vocab size: 151667
+2026-12-02 06:25:40,393 - [rank0] - INFO - num added tokens to processor: 2
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+2026-12-02 06:25:45,974 - [rank0] - INFO - *** model attention implementation: flash_attention_2 ***
+2026-12-02 06:25:45,974 - [rank0] - INFO - *** model.visual attention implementation: flash_attention_2 ***
+2026-12-02 06:25:47,010 - [rank0] - INFO - Loading model from safetensors: /home/zhaosiying/codebase/wall-mcore/weights/wall-oss-0.5-T4/model.safetensors
+2026-12-02 06:25:47,011 - [rank0] - INFO - The weights is fused, skipping conversion.
+2026-12-02 06:25:47,011 - [rank0] - INFO - resize_token_embeddings from 151667 to 155765 to match checkpoint (model.embed_tokens.weight)
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+2026-12-02 06:25:50,198 - [rank0] - INFO - err in load model: _IncompatibleKeys(missing_keys=['lm_head.weight', 'action_preprocessor.normalizer_action.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_action.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops'], unexpected_keys=[])
+2026-12-02 06:25:50,210 - [rank0] - INFO - FSDP mode: all params fp32, MixedPrecision handles bf16 compute
+2026-12-02 06:25:52,863 - [rank0] - INFO - DMuon: Muon lr=0.02 momentum=0.95 ns_steps=5; AdamW lr=0.001 betas=(0.9, 0.999) wd=0.01; ns_backend=gram ns_coefficients=default nesterov=True
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 06:25:52.991355151 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+[DMuon][rank=0/1] first optimizer step started; one-time NS/SYRK per-parameter backend dispatch or autotune may run now (owned_muon_params=55, owned_adamw_params=0, unique_muon_shapes=17, ns_backend=gram, ns_kernel=cublas, replicate_async=True)
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.0.attn.qkv.weight, route=muon, shape=(3840, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.0.attn.proj.weight, route=muon, shape=(1280, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.0.mlp.down_proj.weight, route=muon, shape=(1280, 3456), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.0.mlp.gate_up_proj.weight, route=muon, shape=(6912, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.1.attn.qkv.weight, route=muon, shape=(3840, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.1.attn.proj.weight, route=muon, shape=(1280, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.1.mlp.down_proj.weight, route=muon, shape=(1280, 3456), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step is entering NS/backend dispatch for path=owner_full_matrix, param=visual.blocks.1.mlp.gate_up_proj.weight, route=muon, shape=(6912, 1280), gram_dim=1280, dtype=torch.float32, ns_backend=gram, ns_kernel=cublas
+[DMuon][rank=0/1] first optimizer step entering isolated_process_group_fence
+[DMuon][rank=0/1] first optimizer step finished isolated_process_group_fence
+[DMuon][rank=0/1] first optimizer step finished in 0.639s; subsequent steps should reuse cached shape/backend choices
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+[wx_dmuon_r2] phaseA median 406.6 ms/step (min 398.6) | phaseB 423.9 ms/step | 9.84 samples/s | 2366 LM tok/s | peak 12.17 GiB | kernels/step 5709 | sm 2351 MHz 154 W 71C
+[harness] wrote results/wx_dmuon_r2.json
+[rank0]:[W1202 06:26:31.577163154 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

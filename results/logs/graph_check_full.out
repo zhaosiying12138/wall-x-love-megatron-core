@@ -1,0 +1,7 @@
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+[converter] loaded 110 tensors; uninitialised: []
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+[converter] loaded 110 tensors; uninitialised: []
+[graph_check:full] torch=2.14.1+cu130 T_bud=1024 S_bud=248 params compared=105 loss eager=1.277184 graph=1.277184 rel=0.00e+00
+[graph_check:full] grad cos min=1.000000 mean=1.000000 | rel diff max=8.35e-04 mean=1.15e-04 | abs max diff=3.81e-06 (largest |grad| entry 2.06e+00)

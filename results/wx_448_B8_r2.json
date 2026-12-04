@@ -1,0 +1,15 @@
+{
+ "tag": "wx_448_B8_r2",
+ "impl": "wallx",
+ "rank": 0,
+ "world_size": 1,
+ "info": {
+  "micro_batch": 8,
+  "grad_accum": 1,
+  "resolution": 448
+ },
+ "bench": {
+  "error": "OOM",
+  "msg": "CUDA driver error: device not ready inside nn.Linear (train_step_forward); same site in both repeats -> allocation failure at ~20+ GiB (WSL2)"
+ }
+}

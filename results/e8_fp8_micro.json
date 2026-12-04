@@ -1,0 +1,144 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+ "capability": "12.0",
+ "te": "2.21.0",
+ "torch": "2.10.0+cu130",
+ "is_fp8_available": "error: cannot import name 'is_fp8_available' from 'transformer_engine.pytorch.utils' (/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/transformer_engine/pytorch/utils.py)",
+ "mxfp8": "n/a",
+ "fp8_block": "n/a",
+ "fp8": "n/a",
+ "shapes": {
+  "LM fc1 @B4x256px": {
+   "M": 968,
+   "K": 2048,
+   "N": 22016,
+   "bf16": {
+    "ms": 3.487272801188131,
+    "tflops": 75.09465977390059,
+    "out_rel_err": 0.0016586284529555896,
+    "wgrad_rel_err": 0.0016609339051724403,
+    "dgrad_rel_err": 0.001655038229724077
+   },
+   "fp8_delayed": {
+    "error": "RuntimeError: /TransformerEngine/transformer_engine/common/gemm/cublaslt_gemm.cu:166 in function CanonicalizeGemmInput: Assertion failed: ret.lda % 16 == 0. Leading dimension requirement on A for FP8 GEMM. Caller m"
+   },
+   "fp8_block": {
+    "error": "RuntimeError: /TransformerEngine/transformer_engine/common/gemm/cublaslt_gemm.cu:808 in function cublas_gemm: Assertion failed: status != CUBLAS_STATUS_NOT_SUPPORTED. Unable to find suitable cuBLAS GEMM algorithm"
+   },
+   "mxfp8": {
+    "error": "RuntimeError: MXFP8 (for all gemm layouts) is not supported on 12.0+ architectures yet."
+   }
+  },
+  "LM fc2 @B4x256px": {
+   "M": 968,
+   "K": 11008,
+   "N": 2048,
+   "bf16": {
+    "ms": 1.6853028326295316,
+    "tflops": 77.69391929858766,
+    "out_rel_err": 0.0016624279244449975,
+    "wgrad_rel_err": 0.0016607056388991518,
+    "dgrad_rel_err": 0.0016589057140756261
+   },
+   "fp8_delayed": {
+    "error": "RuntimeError: /TransformerEngine/transformer_engine/common/gemm/cublaslt_gemm.cu:166 in function CanonicalizeGemmInput: Assertion failed: ret.lda % 16 == 0. Leading dimension requirement on A for FP8 GEMM. Caller m"
+   },
+   "fp8_block": {
+    "error": "RuntimeError: /TransformerEngine/transformer_engine/common/gemm/cublaslt_gemm.cu:808 in function cublas_gemm: Assertion failed: status != CUBLAS_STATUS_NOT_SUPPORTED. Unable to find suitable cuBLAS GEMM algorithm"
+   },
+   "mxfp8": {
+    "error": "RuntimeError: MXFP8 (for all gemm layouts) is not supported on 12.0+ architectures yet."
+   }
+  },
+  "ViT fc1 @448px": {
+   "M": 10368,
+   "K": 1280,
+   "N": 6912,
+   "bf16": {
+    "ms": 6.958191566324482,
+    "tflops": 79.09764565029428,
+    "out_rel_err": 0.0016559084198508672,
+    "wgrad_rel_err": 0.0016556769174163773,
+    "dgrad_rel_err": 0.0016564428335310503
+   },
+   "fp8_delayed": {
+    "ms": 2.884737334291761,
+    "tflops": 190.78914545789115,
+    "out_rel_err": 0.037655340940718283,
+    "wgrad_rel_err": 0.0590655077224597,
+    "dgrad_rel_err": 0.0591519510343488
+   },
+   "fp8_block": {
+    "ms": 2.926174799601237,
+    "tflops": 188.08738663015015,
+    "out_rel_err": 0.03757462243102247,
+    "wgrad_rel_err": 0.03770366495803963,
+    "dgrad_rel_err": 0.0375934506285717
+   },
+   "mxfp8": {
+    "error": "RuntimeError: MXFP8 (for all gemm layouts) is not supported on 12.0+ architectures yet."
+   },
+   "fp8_vs_bf16": 2.4120711038784415
+  },
+  "LM fc1 @B4x448px": {
+   "M": 3872,
+   "K": 2048,
+   "N": 22016,
+   "bf16": {
+    "ms": 13.671438364932934,
+    "tflops": 76.6197550115012,
+    "out_rel_err": 0.0016585995411904782,
+    "wgrad_rel_err": 0.0016608496329221039,
+    "dgrad_rel_err": 0.001655240306215317
+   },
+   "fp8_delayed": {
+    "ms": 5.125795766556014,
+    "tflops": 204.35895339618833,
+    "out_rel_err": 0.037403604559065856,
+    "wgrad_rel_err": 0.059067611597895676,
+    "dgrad_rel_err": 0.05907449054268042
+   },
+   "fp8_block": {
+    "ms": 5.447276999863486,
+    "tflops": 192.29832780713218,
+    "out_rel_err": 0.037586104292055424,
+    "wgrad_rel_err": 0.037726696810886085,
+    "dgrad_rel_err": 0.037569341146729635
+   },
+   "mxfp8": {
+    "error": "RuntimeError: MXFP8 (for all gemm layouts) is not supported on 12.0+ architectures yet."
+   },
+   "fp8_vs_bf16": 2.6671835920842155
+  },
+  "large square": {
+   "M": 8192,
+   "K": 8192,
+   "N": 8192,
+   "bf16": {
+    "ms": 47.04298763341892,
+    "tflops": 70.1174616933715,
+    "out_rel_err": 0.001658684750313913,
+    "wgrad_rel_err": 0.0016561372684210237,
+    "dgrad_rel_err": 0.0016584664278068008
+   },
+   "fp8_delayed": {
+    "ms": 13.807565332778418,
+    "tflops": 238.89330260835018,
+    "out_rel_err": 0.037550787609202864,
+    "wgrad_rel_err": 0.05911570485213896,
+    "dgrad_rel_err": 0.05913147110115665
+   },
+   "fp8_block": {
+    "ms": 18.12053146616866,
+    "tflops": 182.03300987536818,
+    "out_rel_err": 0.03757569043591198,
+    "wgrad_rel_err": 0.03771740798499783,
+    "dgrad_rel_err": 0.03756537524453454
+   },
+   "mxfp8": {
+    "error": "RuntimeError: MXFP8 (for all gemm layouts) is not supported on 12.0+ architectures yet."
+   },
+   "fp8_vs_bf16": 3.407044362972623
+  }
+ }
+}

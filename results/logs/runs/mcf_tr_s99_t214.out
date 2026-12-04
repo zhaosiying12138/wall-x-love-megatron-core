@@ -1,0 +1,35 @@
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/transformer/transformer_config.py:3458: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.
+  warnings.warn(
+[converter] loaded 110 tensors; uninitialised: []
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[mcf_tr_s99_t214] step 20/400 loss 1.0751 t=9.6s
+[mcf_tr_s99_t214] step 40/400 loss 0.7593 t=15.9s
+[mcf_tr_s99_t214] step 60/400 loss 0.9808 t=22.3s
+[mcf_tr_s99_t214] step 80/400 loss 0.5547 t=28.7s
+[mcf_tr_s99_t214] step 100/400 loss 0.4125 t=35.0s
+[mcf_tr_s99_t214] step 120/400 loss 0.2934 t=41.4s
+[mcf_tr_s99_t214] step 140/400 loss 0.2505 t=47.8s
+[mcf_tr_s99_t214] step 160/400 loss 0.1252 t=54.2s
+[mcf_tr_s99_t214] step 180/400 loss 0.1730 t=60.7s
+[mcf_tr_s99_t214] step 200/400 loss 0.2119 t=67.0s
+[mcf_tr_s99_t214] step 220/400 loss 0.2137 t=73.5s
+[mcf_tr_s99_t214] step 240/400 loss 0.2539 t=79.9s
+[mcf_tr_s99_t214] step 260/400 loss 0.2062 t=86.3s
+[mcf_tr_s99_t214] step 280/400 loss 0.2179 t=92.7s
+[mcf_tr_s99_t214] step 300/400 loss 0.1868 t=99.2s
+[mcf_tr_s99_t214] step 320/400 loss 0.1377 t=105.6s
+[mcf_tr_s99_t214] step 340/400 loss 0.0687 t=112.0s
+[mcf_tr_s99_t214] step 360/400 loss 0.1763 t=118.4s
+[mcf_tr_s99_t214] step 380/400 loss 0.1658 t=124.9s
+[mcf_tr_s99_t214] step 400/400 loss 0.1366 t=131.3s
+USDT:2026-12-02 15:11:19 755830:755830 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 15:11:20 755830:755830 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[mcf_tr_s99_t214] phaseA median 322.0 ms/step (min 313.5) | phaseB 322.2 ms/step | 49.69 samples/s | 11728 LM tok/s | peak 13.38 GiB | kernels/step 7942 | sm 2401 MHz 163 W 80C
+[harness] wrote results/mcf_tr_s99_t214.json

@@ -1,0 +1,33 @@
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/transformer/transformer_config.py:3458: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.
+  warnings.warn(
+[converter] loaded 110 tensors; uninitialised: []
+/home/zhaosiying/venvs/wallmcore214/lib/python3.12/site-packages/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+[mce_tr_s10222_t214] step 20/400 loss 1.1226 t=13.7s
+[mce_tr_s10222_t214] step 40/400 loss 1.3074 t=20.5s
+[mce_tr_s10222_t214] step 60/400 loss 0.6859 t=27.4s
+[mce_tr_s10222_t214] step 80/400 loss 0.5724 t=34.2s
+[mce_tr_s10222_t214] step 100/400 loss 0.4402 t=41.1s
+[mce_tr_s10222_t214] step 120/400 loss 0.3128 t=48.0s
+[mce_tr_s10222_t214] step 140/400 loss 0.2992 t=54.9s
+[mce_tr_s10222_t214] step 160/400 loss 0.2645 t=61.8s
+[mce_tr_s10222_t214] step 180/400 loss 0.2263 t=68.7s
+[mce_tr_s10222_t214] step 200/400 loss 0.2145 t=75.6s
+[mce_tr_s10222_t214] step 220/400 loss 0.1431 t=82.5s
+[mce_tr_s10222_t214] step 240/400 loss 0.1581 t=89.4s
+[mce_tr_s10222_t214] step 260/400 loss 0.2108 t=96.3s
+[mce_tr_s10222_t214] step 280/400 loss 0.1902 t=103.2s
+[mce_tr_s10222_t214] step 300/400 loss 0.1596 t=110.2s
+[mce_tr_s10222_t214] step 320/400 loss 0.1148 t=117.1s
+[mce_tr_s10222_t214] step 340/400 loss 0.2236 t=123.9s
+[mce_tr_s10222_t214] step 360/400 loss 0.2137 t=130.9s
+[mce_tr_s10222_t214] step 380/400 loss 0.1870 t=137.7s
+[mce_tr_s10222_t214] step 400/400 loss 0.2088 t=144.7s
+USDT:2026-12-02 14:26:18 366324:366324 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-02 14:26:19 366324:366324 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[mce_tr_s10222_t214] phaseA median 343.9 ms/step (min 336.1) | phaseB 345.3 ms/step | 46.53 samples/s | 11225 LM tok/s | peak 14.27 GiB | kernels/step 7789 | sm 2382 MHz 154 W 79C
+[harness] wrote results/mce_tr_s10222_t214.json

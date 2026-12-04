@@ -1,0 +1,827 @@
+set VIDEO_TOTAL_PIXELS: 90316800
+============================================================
+FSDP Configuration:
+  use_fsdp: True
+============================================================
+2026-12-02 03:03:54,341 - [rank0] - INFO - seed 10222
+Padded LeRobot action normalizer stats from 7 to 26 dims
+Padded LeRobot state normalizer stats from 8 to 26 dims
+2026-12-02 03:03:54,527 - [rank0] - INFO - Loaded LeRobot normalizers from /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_norm_stats.json with dataset key /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+2026-12-02 03:03:55,325 - [rank0] - INFO - processor vocab size: 151667
+2026-12-02 03:03:55,326 - [rank0] - INFO - num added tokens to processor: 2
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:936: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+  warnings.warn(
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+self.dof_config: {'master_right_ee_cartesian_pos': 3, 'master_right_ee_rotation': 3, 'master_right_gripper': 1, 'action_padding': 19}; action_dim: 26; self.agent_pos_config: {'follow_right_ee_cartesian_pos': 3, 'follow_right_ee_rotation': 3, 'follow_right_gripper': 2, 'action_padding': 18}; propri_dim: 26
+2026-12-02 03:04:00,763 - [rank0] - INFO - *** model attention implementation: flash_attention_2 ***
+2026-12-02 03:04:00,763 - [rank0] - INFO - *** model.visual attention implementation: flash_attention_2 ***
+2026-12-02 03:04:01,741 - [rank0] - INFO - Loading model from safetensors: /home/zhaosiying/codebase/wall-mcore/weights/wall-oss-0.5-T4/model.safetensors
+2026-12-02 03:04:01,742 - [rank0] - INFO - The weights is fused, skipping conversion.
+2026-12-02 03:04:01,742 - [rank0] - INFO - resize_token_embeddings from 151667 to 155765 to match checkpoint (model.embed_tokens.weight)
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+2026-12-02 03:04:05,309 - [rank0] - INFO - err in load model: _IncompatibleKeys(missing_keys=['lm_head.weight', 'action_preprocessor.propri_proj.weight', 'action_preprocessor.normalizer_action.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_action.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.min./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops', 'action_preprocessor.normalizer_propri.delta./home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops'], unexpected_keys=[])
+2026-12-02 03:04:05,314 - [rank0] - INFO - FSDP mode: all params fp32, MixedPrecision handles bf16 compute
+[FSDP2] fully_shard fp32 layernorm: model.norms.0
+[FSDP2] fully_shard fp32 layernorm: model.norms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.0.input_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.0.input_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.0.post_attention_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.0.post_attention_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.1.input_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.1.input_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.1.post_attention_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.1.post_attention_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.2.input_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.2.input_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.2.post_attention_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.2.post_attention_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.3.input_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.3.input_layernorms.1
+[FSDP2] fully_shard fp32 layernorm: model.layers.3.post_attention_layernorms.0
+[FSDP2] fully_shard fp32 layernorm: model.layers.3.post_attention_layernorms.1
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.propri_proj
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.time_embed
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.w1
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.w2
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.w3
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.act_fn
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.action_proj_back
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.mse_loss
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.normalizer_action.min
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.normalizer_action.delta
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.normalizer_propri.min
+[FSDP2] fully_shard fp32 action_preprocessor leaf: action_preprocessor.normalizer_propri.delta
+[FSDP2] fully_shard model.layers.* (bf16, reshard_after_forward=True)
+[FSDP2] fully_shard visual.blocks.* (bf16)
+[FSDP2] fully_shard root (bf16)
+[Global rank 0] Loading dataset on local_rank=0
+Using video codec: libsvtav1
+[Global rank 0] Finished loading on local_rank=0
+Selected train episodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359]
+Number of train episodes selected: 360
+Number of train frames selected: 96729
+Selected test episodes: [360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378]
+
+LeRobot Data Loading Configuration:
+  rank: 0
+  world_size: 1
+  batch_size_per_gpu: 4
+  repo_id: /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+  total_dataset_size: 91893
+  total_batches: 22973
+  seed: 10222
+
+==================================================
+LeRobot Data Loading Configuration:
+  RANK: 0
+  WORLD SIZE: 1
+  BATCH SIZE PER DEVICE: 4
+  GLOBAL BATCH SIZE: 4
+  TRAIN BATCHES: 22973
+  VAL BATCHES: 1209
+  NUM WORKERS: 8
+  REPO ID: /home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops
+==================================================
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+/home/zhaosiying/venvs/wallmcore/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:9: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+2026-12-02 03:04:11,455 - [rank0] - INFO - Saved debug batch to /home/zhaosiying/codebase/wall-mcore/results/debug_batch.pt
+time (ms):
+    interval-time ..................................: 3222.27
+    data-load ......................................: 785.12
+    forward-compute ................................: 1549.20
+    backward-compute ...............................: 392.08
+    optimizer ......................................: 314.27
+    optimizer-grad-norms ...........................: 0.05
+    optimizer-clip .................................: 156.74
+    optimizer-step .................................: 156.99
+    optimizer-zero-grad ............................: 0.46
+    logging ........................................: 50.63
+2026-12-02 03:04:13,928 - [rank0] - INFO - [FSDP Train] Step 0: {'lr_group/group_0': 9.090909090909091e-06, 'lr': 9.090909090909091e-06, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 1.2856964111328124, 'train_loss': 1.2856963872909546, 'grad_norm': 6.519611835479736, 'visual_param_norm': 322.181884765625, 'total_param_norm': 767.8302612304688, 'action_expert_param_norm': 60.0728645324707, 'flow_loss': 1.2856963872909546, 'org_vlm_param_norm': 694.3726806640625}
+2026-12-02 03:04:13,929 - [rank0] - INFO -  epoch   0/100 | iter      0/ 22973 | loss 1.285696 | flow_loss 1.285696 | lr 0.000009 | time_current_backward_step 3.222197s |
+time (ms):
+    interval-time ..................................: 333.22
+    data-load ......................................: 0.14
+    forward-compute ................................: 101.14
+    backward-compute ...............................: 83.12
+    optimizer ......................................: 4.54
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.76
+    optimizer-step .................................: 1.59
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 69.03
+2026-12-02 03:04:14,199 - [rank0] - INFO -  epoch   0/100 | iter      1/ 22973 | loss 1.189095 | flow_loss 1.189095 | lr 0.000014 | time_current_backward_step 0.266788s |
+time (ms):
+    interval-time ..................................: 176.85
+    data-load ......................................: 0.12
+    forward-compute ................................: 52.89
+    backward-compute ...............................: 54.87
+    optimizer ......................................: 5.52
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.28
+    optimizer-step .................................: 2.03
+    optimizer-zero-grad ............................: 0.19
+    logging ........................................: 5.22
+2026-12-02 03:04:14,377 - [rank0] - INFO -  epoch   0/100 | iter      2/ 22973 | loss 1.205461 | flow_loss 1.205461 | lr 0.000018 | time_current_backward_step 0.173322s |
+time (ms):
+    interval-time ..................................: 180.55
+    data-load ......................................: 0.34
+    forward-compute ................................: 52.97
+    backward-compute ...............................: 57.14
+    optimizer ......................................: 5.65
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.21
+    optimizer-step .................................: 2.14
+    optimizer-zero-grad ............................: 0.26
+    logging ........................................: 7.16
+2026-12-02 03:04:14,557 - [rank0] - INFO -  epoch   0/100 | iter      3/ 22973 | loss 1.183703 | flow_loss 1.183703 | lr 0.000023 | time_current_backward_step 0.176300s |
+time (ms):
+    interval-time ..................................: 172.01
+    data-load ......................................: 0.17
+    forward-compute ................................: 48.15
+    backward-compute ...............................: 52.16
+    optimizer ......................................: 5.86
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.36
+    optimizer-step .................................: 2.13
+    optimizer-zero-grad ............................: 0.34
+    logging ........................................: 5.85
+2026-12-02 03:04:14,729 - [rank0] - INFO -  epoch   0/100 | iter      4/ 22973 | loss 1.143627 | flow_loss 1.143627 | lr 0.000027 | time_current_backward_step 0.167589s |
+time (ms):
+    interval-time ..................................: 179.20
+    data-load ......................................: 0.11
+    forward-compute ................................: 53.01
+    backward-compute ...............................: 54.80
+    optimizer ......................................: 5.47
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.28
+    optimizer-step .................................: 1.97
+    optimizer-zero-grad ............................: 0.20
+    logging ........................................: 5.73
+2026-12-02 03:04:14,909 - [rank0] - INFO -  epoch   0/100 | iter      5/ 22973 | loss 1.028835 | flow_loss 1.028835 | lr 0.000032 | time_current_backward_step 0.175581s |
+time (ms):
+    interval-time ..................................: 174.61
+    data-load ......................................: 0.18
+    forward-compute ................................: 51.25
+    backward-compute ...............................: 53.99
+    optimizer ......................................: 5.11
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.03
+    optimizer-step .................................: 1.86
+    optimizer-zero-grad ............................: 0.19
+    logging ........................................: 5.35
+2026-12-02 03:04:15,083 - [rank0] - INFO -  epoch   0/100 | iter      6/ 22973 | loss 0.975717 | flow_loss 0.975717 | lr 0.000036 | time_current_backward_step 0.170320s |
+time (ms):
+    interval-time ..................................: 174.10
+    data-load ......................................: 0.21
+    forward-compute ................................: 49.79
+    backward-compute ...............................: 53.92
+    optimizer ......................................: 4.30
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.67
+    optimizer-step .................................: 1.46
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 5.37
+2026-12-02 03:04:15,257 - [rank0] - INFO -  epoch   0/100 | iter      7/ 22973 | loss 0.881650 | flow_loss 0.881650 | lr 0.000041 | time_current_backward_step 0.170320s |
+time (ms):
+    interval-time ..................................: 174.35
+    data-load ......................................: 0.13
+    forward-compute ................................: 49.42
+    backward-compute ...............................: 56.65
+    optimizer ......................................: 5.95
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.52
+    optimizer-step .................................: 2.17
+    optimizer-zero-grad ............................: 0.23
+    logging ........................................: 5.46
+2026-12-02 03:04:15,431 - [rank0] - INFO -  epoch   0/100 | iter      8/ 22973 | loss 0.576834 | flow_loss 0.576834 | lr 0.000045 | time_current_backward_step 0.171056s |
+time (ms):
+    interval-time ..................................: 169.98
+    data-load ......................................: 0.10
+    forward-compute ................................: 47.63
+    backward-compute ...............................: 53.10
+    optimizer ......................................: 5.75
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.26
+    optimizer-step .................................: 2.23
+    optimizer-zero-grad ............................: 0.24
+    logging ........................................: 4.75
+2026-12-02 03:04:15,601 - [rank0] - INFO -  epoch   0/100 | iter      9/ 22973 | loss 0.403527 | flow_loss 0.403527 | lr 0.000050 | time_current_backward_step 0.166678s |
+time (ms):
+    interval-time ..................................: 178.82
+    data-load ......................................: 0.10
+    forward-compute ................................: 54.64
+    backward-compute ...............................: 54.06
+    optimizer ......................................: 5.57
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.43
+    optimizer-step .................................: 1.91
+    optimizer-zero-grad ............................: 0.20
+    logging ........................................: 4.69
+2026-12-02 03:04:15,780 - [rank0] - INFO - [FSDP Train] Step 10: {'lr_group/group_0': 3.3631529121012904e-05, 'lr': 3.3631529121012904e-05, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 0.8950234603881835, 'train_loss': 0.8950234472751617, 'grad_norm': 5.5060852527618405, 'flow_loss': 0.8950234472751617}
+2026-12-02 03:04:15,780 - [rank0] - INFO -  epoch   0/100 | iter     10/ 22973 | loss 0.361786 | flow_loss 0.361786 | lr 0.000050 | time_current_backward_step 0.175504s |
+time (ms):
+    interval-time ..................................: 174.57
+    data-load ......................................: 0.15
+    forward-compute ................................: 50.41
+    backward-compute ...............................: 54.93
+    optimizer ......................................: 5.22
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.14
+    optimizer-step .................................: 1.83
+    optimizer-zero-grad ............................: 0.22
+    logging ........................................: 4.83
+2026-12-02 03:04:15,955 - [rank0] - INFO -  epoch   0/100 | iter     11/ 22973 | loss 0.344347 | flow_loss 0.344347 | lr 0.000050 | time_current_backward_step 0.171022s |
+time (ms):
+    interval-time ..................................: 172.08
+    data-load ......................................: 0.10
+    forward-compute ................................: 50.13
+    backward-compute ...............................: 53.91
+    optimizer ......................................: 5.42
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.28
+    optimizer-step .................................: 1.90
+    optimizer-zero-grad ............................: 0.22
+    logging ........................................: 4.90
+2026-12-02 03:04:16,128 - [rank0] - INFO -  epoch   0/100 | iter     12/ 22973 | loss 0.356104 | flow_loss 0.356104 | lr 0.000050 | time_current_backward_step 0.168835s |
+time (ms):
+    interval-time ..................................: 180.01
+    data-load ......................................: 0.12
+    forward-compute ................................: 53.63
+    backward-compute ...............................: 52.36
+    optimizer ......................................: 13.45
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 7.08
+    optimizer-step .................................: 6.10
+    optimizer-zero-grad ............................: 0.24
+    logging ........................................: 5.40
+2026-12-02 03:04:16,307 - [rank0] - INFO -  epoch   0/100 | iter     13/ 22973 | loss 0.232948 | flow_loss 0.232948 | lr 0.000049 | time_current_backward_step 0.176040s |
+time (ms):
+    interval-time ..................................: 174.95
+    data-load ......................................: 0.20
+    forward-compute ................................: 51.30
+    backward-compute ...............................: 59.02
+    optimizer ......................................: 5.21
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.09
+    optimizer-step .................................: 1.91
+    optimizer-zero-grad ............................: 0.19
+    logging ........................................: 4.67
+2026-12-02 03:04:16,482 - [rank0] - INFO -  epoch   0/100 | iter     14/ 22973 | loss 0.257868 | flow_loss 0.257868 | lr 0.000049 | time_current_backward_step 0.171633s |
+time (ms):
+    interval-time ..................................: 172.91
+    data-load ......................................: 0.20
+    forward-compute ................................: 49.22
+    backward-compute ...............................: 53.31
+    optimizer ......................................: 4.55
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.86
+    optimizer-step .................................: 1.51
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.80
+2026-12-02 03:04:16,655 - [rank0] - INFO -  epoch   0/100 | iter     15/ 22973 | loss 0.200128 | flow_loss 0.200128 | lr 0.000048 | time_current_backward_step 0.169558s |
+time (ms):
+    interval-time ..................................: 172.26
+    data-load ......................................: 0.11
+    forward-compute ................................: 48.40
+    backward-compute ...............................: 53.99
+    optimizer ......................................: 5.41
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 3.30
+    optimizer-step .................................: 1.88
+    optimizer-zero-grad ............................: 0.20
+    logging ........................................: 4.67
+2026-12-02 03:04:16,828 - [rank0] - INFO -  epoch   0/100 | iter     16/ 22973 | loss 0.303518 | flow_loss 0.303518 | lr 0.000048 | time_current_backward_step 0.168908s |
+time (ms):
+    interval-time ..................................: 174.28
+    data-load ......................................: 0.13
+    forward-compute ................................: 49.69
+    backward-compute ...............................: 54.85
+    optimizer ......................................: 5.33
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.23
+    optimizer-step .................................: 1.87
+    optimizer-zero-grad ............................: 0.19
+    logging ........................................: 5.59
+2026-12-02 03:04:17,003 - [rank0] - INFO -  epoch   0/100 | iter     17/ 22973 | loss 0.247834 | flow_loss 0.247834 | lr 0.000047 | time_current_backward_step 0.170943s |
+time (ms):
+    interval-time ..................................: 175.86
+    data-load ......................................: 0.12
+    forward-compute ................................: 49.96
+    backward-compute ...............................: 60.61
+    optimizer ......................................: 7.06
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 4.09
+    optimizer-step .................................: 2.70
+    optimizer-zero-grad ............................: 0.23
+    logging ........................................: 6.81
+2026-12-02 03:04:17,178 - [rank0] - INFO -  epoch   0/100 | iter     18/ 22973 | loss 0.355744 | flow_loss 0.355744 | lr 0.000046 | time_current_backward_step 0.170599s |
+time (ms):
+    interval-time ..................................: 174.76
+    data-load ......................................: 0.19
+    forward-compute ................................: 48.80
+    backward-compute ...............................: 54.65
+    optimizer ......................................: 5.74
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.58
+    optimizer-step .................................: 1.93
+    optimizer-zero-grad ............................: 0.21
+    logging ........................................: 4.57
+2026-12-02 03:04:17,353 - [rank0] - INFO -  epoch   0/100 | iter     19/ 22973 | loss 0.266274 | flow_loss 0.266274 | lr 0.000045 | time_current_backward_step 0.171350s |
+time (ms):
+    interval-time ..................................: 176.30
+    data-load ......................................: 0.13
+    forward-compute ................................: 49.31
+    backward-compute ...............................: 59.26
+    optimizer ......................................: 4.63
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.00
+    optimizer-step .................................: 1.45
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.47
+2026-12-02 03:04:17,529 - [rank0] - INFO - [FSDP Train] Step 20: {'lr_group/group_0': 4.7620584525768704e-05, 'lr': 4.7620584525768704e-05, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 0.2889364801134382, 'train_loss': 0.28893648087978363, 'grad_norm': 3.482003629207611, 'flow_loss': 0.28893648087978363}
+2026-12-02 03:04:17,529 - [rank0] - INFO -  epoch   0/100 | iter     20/ 22973 | loss 0.324599 | flow_loss 0.324599 | lr 0.000044 | time_current_backward_step 0.173087s |
+time (ms):
+    interval-time ..................................: 171.56
+    data-load ......................................: 0.11
+    forward-compute ................................: 47.92
+    backward-compute ...............................: 56.51
+    optimizer ......................................: 6.20
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 4.02
+    optimizer-step .................................: 1.93
+    optimizer-zero-grad ............................: 0.21
+    logging ........................................: 4.60
+2026-12-02 03:04:17,701 - [rank0] - INFO -  epoch   0/100 | iter     21/ 22973 | loss 0.314612 | flow_loss 0.314612 | lr 0.000043 | time_current_backward_step 0.168313s |
+time (ms):
+    interval-time ..................................: 171.75
+    data-load ......................................: 0.11
+    forward-compute ................................: 49.14
+    backward-compute ...............................: 54.19
+    optimizer ......................................: 5.83
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.59
+    optimizer-step .................................: 1.99
+    optimizer-zero-grad ............................: 0.23
+    logging ........................................: 4.54
+2026-12-02 03:04:17,873 - [rank0] - INFO -  epoch   0/100 | iter     22/ 22973 | loss 0.453122 | flow_loss 0.453122 | lr 0.000042 | time_current_backward_step 0.168610s |
+time (ms):
+    interval-time ..................................: 172.03
+    data-load ......................................: 0.12
+    forward-compute ................................: 49.53
+    backward-compute ...............................: 52.73
+    optimizer ......................................: 4.05
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.43
+    optimizer-step .................................: 1.44
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.73
+2026-12-02 03:04:18,045 - [rank0] - INFO -  epoch   0/100 | iter     23/ 22973 | loss 0.363378 | flow_loss 0.363378 | lr 0.000041 | time_current_backward_step 0.168824s |
+time (ms):
+    interval-time ..................................: 174.63
+    data-load ......................................: 0.13
+    forward-compute ................................: 51.10
+    backward-compute ...............................: 53.46
+    optimizer ......................................: 4.13
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.47
+    optimizer-step .................................: 1.47
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 4.94
+2026-12-02 03:04:18,220 - [rank0] - INFO -  epoch   0/100 | iter     24/ 22973 | loss 0.183874 | flow_loss 0.183874 | lr 0.000040 | time_current_backward_step 0.171032s |
+time (ms):
+    interval-time ..................................: 177.54
+    data-load ......................................: 0.12
+    forward-compute ................................: 50.55
+    backward-compute ...............................: 54.44
+    optimizer ......................................: 4.05
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.45
+    optimizer-step .................................: 1.42
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.65
+2026-12-02 03:04:18,397 - [rank0] - INFO -  epoch   0/100 | iter     25/ 22973 | loss 0.215490 | flow_loss 0.215490 | lr 0.000039 | time_current_backward_step 0.174158s |
+time (ms):
+    interval-time ..................................: 172.35
+    data-load ......................................: 0.15
+    forward-compute ................................: 48.18
+    backward-compute ...............................: 53.82
+    optimizer ......................................: 4.47
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.61
+    optimizer-step .................................: 1.67
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 4.45
+2026-12-02 03:04:18,570 - [rank0] - INFO -  epoch   0/100 | iter     26/ 22973 | loss 0.169001 | flow_loss 0.169001 | lr 0.000037 | time_current_backward_step 0.169170s |
+time (ms):
+    interval-time ..................................: 172.14
+    data-load ......................................: 0.17
+    forward-compute ................................: 49.52
+    backward-compute ...............................: 52.76
+    optimizer ......................................: 4.83
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.13
+    optimizer-step .................................: 1.49
+    optimizer-zero-grad ............................: 0.18
+    logging ........................................: 5.00
+2026-12-02 03:04:18,742 - [rank0] - INFO -  epoch   0/100 | iter     27/ 22973 | loss 0.278170 | flow_loss 0.278170 | lr 0.000036 | time_current_backward_step 0.168780s |
+time (ms):
+    interval-time ..................................: 173.73
+    data-load ......................................: 0.14
+    forward-compute ................................: 50.03
+    backward-compute ...............................: 52.59
+    optimizer ......................................: 4.42
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.78
+    optimizer-step .................................: 1.46
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.80
+2026-12-02 03:04:18,916 - [rank0] - INFO -  epoch   0/100 | iter     28/ 22973 | loss 0.141758 | flow_loss 0.141758 | lr 0.000035 | time_current_backward_step 0.170300s |
+time (ms):
+    interval-time ..................................: 172.68
+    data-load ......................................: 0.21
+    forward-compute ................................: 50.72
+    backward-compute ...............................: 51.01
+    optimizer ......................................: 4.47
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.80
+    optimizer-step .................................: 1.46
+    optimizer-zero-grad ............................: 0.19
+    logging ........................................: 4.65
+2026-12-02 03:04:19,089 - [rank0] - INFO -  epoch   0/100 | iter     29/ 22973 | loss 0.213993 | flow_loss 0.213993 | lr 0.000033 | time_current_backward_step 0.169277s |
+time (ms):
+    interval-time ..................................: 176.29
+    data-load ......................................: 0.14
+    forward-compute ................................: 50.06
+    backward-compute ...............................: 55.67
+    optimizer ......................................: 4.85
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.70
+    optimizer-step .................................: 1.93
+    optimizer-zero-grad ............................: 0.18
+    logging ........................................: 4.61
+2026-12-02 03:04:19,265 - [rank0] - INFO - [FSDP Train] Step 30: {'lr_group/group_0': 3.7769394617140746e-05, 'lr': 3.7769394617140746e-05, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 0.2537577329363142, 'train_loss': 0.25375773161649706, 'grad_norm': 4.24554283618927, 'flow_loss': 0.25375773161649706}
+2026-12-02 03:04:19,265 - [rank0] - INFO -  epoch   0/100 | iter     30/ 22973 | loss 0.204179 | flow_loss 0.204179 | lr 0.000032 | time_current_backward_step 0.172964s |
+time (ms):
+    interval-time ..................................: 175.94
+    data-load ......................................: 0.17
+    forward-compute ................................: 47.50
+    backward-compute ...............................: 57.72
+    optimizer ......................................: 4.55
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.70
+    optimizer-step .................................: 1.49
+    optimizer-zero-grad ............................: 0.34
+    logging ........................................: 5.01
+2026-12-02 03:04:19,441 - [rank0] - INFO -  epoch   0/100 | iter     31/ 22973 | loss 0.306730 | flow_loss 0.306730 | lr 0.000030 | time_current_backward_step 0.172525s |
+time (ms):
+    interval-time ..................................: 172.90
+    data-load ......................................: 0.12
+    forward-compute ................................: 48.56
+    backward-compute ...............................: 52.52
+    optimizer ......................................: 4.14
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.47
+    optimizer-step .................................: 1.49
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 6.14
+2026-12-02 03:04:19,615 - [rank0] - INFO -  epoch   0/100 | iter     32/ 22973 | loss 0.123306 | flow_loss 0.123306 | lr 0.000029 | time_current_backward_step 0.169599s |
+time (ms):
+    interval-time ..................................: 174.48
+    data-load ......................................: 0.11
+    forward-compute ................................: 50.98
+    backward-compute ...............................: 50.66
+    optimizer ......................................: 4.92
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.79
+    optimizer-step .................................: 1.86
+    optimizer-zero-grad ............................: 0.24
+    logging ........................................: 5.99
+2026-12-02 03:04:19,789 - [rank0] - INFO -  epoch   0/100 | iter     33/ 22973 | loss 0.234382 | flow_loss 0.234382 | lr 0.000027 | time_current_backward_step 0.169821s |
+time (ms):
+    interval-time ..................................: 175.76
+    data-load ......................................: 0.21
+    forward-compute ................................: 50.76
+    backward-compute ...............................: 53.95
+    optimizer ......................................: 4.41
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.67
+    optimizer-step .................................: 1.54
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 5.46
+2026-12-02 03:04:19,964 - [rank0] - INFO -  epoch   0/100 | iter     34/ 22973 | loss 0.230786 | flow_loss 0.230786 | lr 0.000026 | time_current_backward_step 0.171565s |
+time (ms):
+    interval-time ..................................: 176.23
+    data-load ......................................: 0.17
+    forward-compute ................................: 50.73
+    backward-compute ...............................: 54.33
+    optimizer ......................................: 5.79
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.73
+    optimizer-step .................................: 1.86
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 4.48
+2026-12-02 03:04:20,141 - [rank0] - INFO -  epoch   0/100 | iter     35/ 22973 | loss 0.140816 | flow_loss 0.140816 | lr 0.000024 | time_current_backward_step 0.173056s |
+time (ms):
+    interval-time ..................................: 172.34
+    data-load ......................................: 0.18
+    forward-compute ................................: 47.34
+    backward-compute ...............................: 53.76
+    optimizer ......................................: 7.17
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.66
+    optimizer-step .................................: 4.32
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 5.13
+2026-12-02 03:04:20,314 - [rank0] - INFO -  epoch   0/100 | iter     36/ 22973 | loss 0.180013 | flow_loss 0.180013 | lr 0.000022 | time_current_backward_step 0.168641s |
+time (ms):
+    interval-time ..................................: 182.28
+    data-load ......................................: 0.19
+    forward-compute ................................: 54.71
+    backward-compute ...............................: 56.79
+    optimizer ......................................: 4.38
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.64
+    optimizer-step .................................: 1.56
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.91
+2026-12-02 03:04:20,496 - [rank0] - INFO -  epoch   0/100 | iter     37/ 22973 | loss 0.144252 | flow_loss 0.144252 | lr 0.000021 | time_current_backward_step 0.178577s |
+time (ms):
+    interval-time ..................................: 172.77
+    data-load ......................................: 0.17
+    forward-compute ................................: 50.23
+    backward-compute ...............................: 50.85
+    optimizer ......................................: 4.19
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.52
+    optimizer-step .................................: 1.48
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.55
+2026-12-02 03:04:20,669 - [rank0] - INFO -  epoch   0/100 | iter     38/ 22973 | loss 0.165560 | flow_loss 0.165560 | lr 0.000019 | time_current_backward_step 0.169556s |
+time (ms):
+    interval-time ..................................: 170.38
+    data-load ......................................: 0.18
+    forward-compute ................................: 48.44
+    backward-compute ...............................: 54.73
+    optimizer ......................................: 4.12
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.33
+    optimizer-step .................................: 1.56
+    optimizer-zero-grad ............................: 0.21
+    logging ........................................: 4.57
+2026-12-02 03:04:20,839 - [rank0] - INFO -  epoch   0/100 | iter     39/ 22973 | loss 0.202830 | flow_loss 0.202830 | lr 0.000018 | time_current_backward_step 0.167006s |
+time (ms):
+    interval-time ..................................: 169.57
+    data-load ......................................: 0.19
+    forward-compute ................................: 46.42
+    backward-compute ...............................: 51.82
+    optimizer ......................................: 4.20
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.52
+    optimizer-step .................................: 1.41
+    optimizer-zero-grad ............................: 0.23
+    logging ........................................: 4.48
+2026-12-02 03:04:21,008 - [rank0] - INFO - [FSDP Train] Step 40: {'lr_group/group_0': 2.3231712986150027e-05, 'lr': 2.3231712986150027e-05, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 0.19179928643362862, 'train_loss': 0.19179928451776504, 'grad_norm': 3.8772613644599914, 'flow_loss': 0.19179928451776504}
+2026-12-02 03:04:21,009 - [rank0] - INFO -  epoch   0/100 | iter     40/ 22973 | loss 0.189317 | flow_loss 0.189317 | lr 0.000016 | time_current_backward_step 0.166322s |
+time (ms):
+    interval-time ..................................: 170.21
+    data-load ......................................: 0.17
+    forward-compute ................................: 48.36
+    backward-compute ...............................: 49.87
+    optimizer ......................................: 4.02
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.37
+    optimizer-step .................................: 1.48
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.80
+2026-12-02 03:04:21,180 - [rank0] - INFO -  epoch   0/100 | iter     41/ 22973 | loss 0.239072 | flow_loss 0.239072 | lr 0.000015 | time_current_backward_step 0.166946s |
+time (ms):
+    interval-time ..................................: 173.75
+    data-load ......................................: 0.16
+    forward-compute ................................: 50.09
+    backward-compute ...............................: 51.26
+    optimizer ......................................: 3.98
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.40
+    optimizer-step .................................: 1.39
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 5.77
+2026-12-02 03:04:21,353 - [rank0] - INFO -  epoch   0/100 | iter     42/ 22973 | loss 0.227025 | flow_loss 0.227025 | lr 0.000014 | time_current_backward_step 0.169123s |
+time (ms):
+    interval-time ..................................: 175.14
+    data-load ......................................: 0.12
+    forward-compute ................................: 48.05
+    backward-compute ...............................: 53.59
+    optimizer ......................................: 3.85
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.32
+    optimizer-step .................................: 1.36
+    optimizer-zero-grad ............................: 0.14
+    logging ........................................: 5.39
+2026-12-02 03:04:21,528 - [rank0] - INFO -  epoch   0/100 | iter     43/ 22973 | loss 0.345694 | flow_loss 0.345694 | lr 0.000012 | time_current_backward_step 0.171901s |
+time (ms):
+    interval-time ..................................: 168.86
+    data-load ......................................: 0.16
+    forward-compute ................................: 46.67
+    backward-compute ...............................: 51.67
+    optimizer ......................................: 4.61
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.86
+    optimizer-step .................................: 1.57
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.53
+2026-12-02 03:04:21,697 - [rank0] - INFO -  epoch   0/100 | iter     44/ 22973 | loss 0.231351 | flow_loss 0.231351 | lr 0.000011 | time_current_backward_step 0.165481s |
+time (ms):
+    interval-time ..................................: 171.50
+    data-load ......................................: 0.12
+    forward-compute ................................: 48.33
+    backward-compute ...............................: 52.60
+    optimizer ......................................: 4.05
+    optimizer-grad-norms ...........................: 0.07
+    optimizer-clip .................................: 2.39
+    optimizer-step .................................: 1.42
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 5.64
+2026-12-02 03:04:21,869 - [rank0] - INFO -  epoch   0/100 | iter     45/ 22973 | loss 0.227670 | flow_loss 0.227670 | lr 0.000010 | time_current_backward_step 0.168188s |
+time (ms):
+    interval-time ..................................: 170.80
+    data-load ......................................: 0.16
+    forward-compute ................................: 46.34
+    backward-compute ...............................: 53.10
+    optimizer ......................................: 3.99
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.44
+    optimizer-step .................................: 1.37
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 5.41
+2026-12-02 03:04:22,041 - [rank0] - INFO -  epoch   0/100 | iter     46/ 22973 | loss 0.187003 | flow_loss 0.187003 | lr 0.000009 | time_current_backward_step 0.166884s |
+time (ms):
+    interval-time ..................................: 170.57
+    data-load ......................................: 0.15
+    forward-compute ................................: 47.13
+    backward-compute ...............................: 49.98
+    optimizer ......................................: 4.29
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.59
+    optimizer-step .................................: 1.52
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 6.07
+2026-12-02 03:04:22,210 - [rank0] - INFO -  epoch   0/100 | iter     47/ 22973 | loss 0.221828 | flow_loss 0.221828 | lr 0.000008 | time_current_backward_step 0.165882s |
+time (ms):
+    interval-time ..................................: 170.37
+    data-load ......................................: 0.18
+    forward-compute ................................: 47.52
+    backward-compute ...............................: 51.52
+    optimizer ......................................: 4.19
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.47
+    optimizer-step .................................: 1.53
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 4.48
+2026-12-02 03:04:22,380 - [rank0] - INFO -  epoch   0/100 | iter     48/ 22973 | loss 0.138241 | flow_loss 0.138241 | lr 0.000007 | time_current_backward_step 0.167114s |
+time (ms):
+    interval-time ..................................: 173.92
+    data-load ......................................: 0.18
+    forward-compute ................................: 46.66
+    backward-compute ...............................: 49.95
+    optimizer ......................................: 4.41
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.64
+    optimizer-step .................................: 1.56
+    optimizer-zero-grad ............................: 0.18
+    logging ........................................: 4.70
+2026-12-02 03:04:22,555 - [rank0] - INFO -  epoch   0/100 | iter     49/ 22973 | loss 0.096386 | flow_loss 0.096386 | lr 0.000006 | time_current_backward_step 0.170718s |
+time (ms):
+    interval-time ..................................: 170.87
+    data-load ......................................: 0.18
+    forward-compute ................................: 49.10
+    backward-compute ...............................: 48.91
+    optimizer ......................................: 4.19
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.55
+    optimizer-step .................................: 1.46
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.71
+2026-12-02 03:04:22,726 - [rank0] - INFO - [FSDP Train] Step 50: {'lr_group/group_0': 9.560439898209994e-06, 'lr': 9.560439898209994e-06, 'channel_loss_/home/zhaosiying/codebase/wall-mcore/data/libero_10_no_noops_flow': 0.20881994928632466, 'train_loss': 0.2088199518620968, 'grad_norm': 3.4602471590042114, 'flow_loss': 0.2088199518620968}
+2026-12-02 03:04:22,726 - [rank0] - INFO -  epoch   0/100 | iter     50/ 22973 | loss 0.173929 | flow_loss 0.173929 | lr 0.000005 | time_current_backward_step 0.167376s |
+time (ms):
+    interval-time ..................................: 169.90
+    data-load ......................................: 0.11
+    forward-compute ................................: 47.67
+    backward-compute ...............................: 51.73
+    optimizer ......................................: 3.90
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.32
+    optimizer-step .................................: 1.41
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.94
+2026-12-02 03:04:22,895 - [rank0] - INFO -  epoch   0/100 | iter     51/ 22973 | loss 0.129199 | flow_loss 0.129199 | lr 0.000004 | time_current_backward_step 0.166223s |
+time (ms):
+    interval-time ..................................: 171.21
+    data-load ......................................: 0.17
+    forward-compute ................................: 48.03
+    backward-compute ...............................: 53.27
+    optimizer ......................................: 4.30
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.53
+    optimizer-step .................................: 1.60
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.38
+2026-12-02 03:04:23,066 - [rank0] - INFO -  epoch   0/100 | iter     52/ 22973 | loss 0.156376 | flow_loss 0.156376 | lr 0.000003 | time_current_backward_step 0.168056s |
+time (ms):
+    interval-time ..................................: 171.18
+    data-load ......................................: 0.19
+    forward-compute ................................: 47.41
+    backward-compute ...............................: 50.98
+    optimizer ......................................: 4.31
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.62
+    optimizer-step .................................: 1.52
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 5.36
+2026-12-02 03:04:23,238 - [rank0] - INFO -  epoch   0/100 | iter     53/ 22973 | loss 0.185007 | flow_loss 0.185007 | lr 0.000003 | time_current_backward_step 0.168070s |
+time (ms):
+    interval-time ..................................: 170.61
+    data-load ......................................: 0.12
+    forward-compute ................................: 47.71
+    backward-compute ...............................: 51.35
+    optimizer ......................................: 4.64
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 3.06
+    optimizer-step .................................: 1.40
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 4.61
+2026-12-02 03:04:23,409 - [rank0] - INFO -  epoch   0/100 | iter     54/ 22973 | loss 0.112827 | flow_loss 0.112827 | lr 0.000002 | time_current_backward_step 0.167377s |
+time (ms):
+    interval-time ..................................: 172.70
+    data-load ......................................: 0.13
+    forward-compute ................................: 46.94
+    backward-compute ...............................: 52.25
+    optimizer ......................................: 4.29
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.47
+    optimizer-step .................................: 1.65
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.51
+2026-12-02 03:04:23,581 - [rank0] - INFO -  epoch   0/100 | iter     55/ 22973 | loss 0.136483 | flow_loss 0.136483 | lr 0.000002 | time_current_backward_step 0.169446s |
+time (ms):
+    interval-time ..................................: 169.77
+    data-load ......................................: 0.17
+    forward-compute ................................: 47.91
+    backward-compute ...............................: 52.54
+    optimizer ......................................: 4.68
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.90
+    optimizer-step .................................: 1.59
+    optimizer-zero-grad ............................: 0.17
+    logging ........................................: 4.39
+2026-12-02 03:04:23,751 - [rank0] - INFO -  epoch   0/100 | iter     56/ 22973 | loss 0.186920 | flow_loss 0.186920 | lr 0.000001 | time_current_backward_step 0.166593s |
+time (ms):
+    interval-time ..................................: 170.03
+    data-load ......................................: 0.17
+    forward-compute ................................: 46.87
+    backward-compute ...............................: 52.34
+    optimizer ......................................: 4.16
+    optimizer-grad-norms ...........................: 0.00
+    optimizer-clip .................................: 2.23
+    optimizer-step .................................: 1.76
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 5.65
+2026-12-02 03:04:23,923 - [rank0] - INFO -  epoch   0/100 | iter     57/ 22973 | loss 0.250039 | flow_loss 0.250039 | lr 0.000001 | time_current_backward_step 0.166899s |
+time (ms):
+    interval-time ..................................: 170.64
+    data-load ......................................: 0.12
+    forward-compute ................................: 46.79
+    backward-compute ...............................: 51.76
+    optimizer ......................................: 4.42
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.29
+    optimizer-step .................................: 1.95
+    optimizer-zero-grad ............................: 0.16
+    logging ........................................: 5.52
+2026-12-02 03:04:24,092 - [rank0] - INFO -  epoch   0/100 | iter     58/ 22973 | loss 0.304075 | flow_loss 0.304075 | lr 0.000001 | time_current_backward_step 0.166167s |
+time (ms):
+    interval-time ..................................: 168.47
+    data-load ......................................: 0.17
+    forward-compute ................................: 47.06
+    backward-compute ...............................: 50.39
+    optimizer ......................................: 4.09
+    optimizer-grad-norms ...........................: 0.01
+    optimizer-clip .................................: 2.52
+    optimizer-step .................................: 1.39
+    optimizer-zero-grad ............................: 0.15
+    logging ........................................: 4.36
+2026-12-02 03:04:24,261 - [rank0] - INFO -  epoch   0/100 | iter     59/ 22973 | loss 0.251426 | flow_loss 0.251426 | lr 0.000001 | time_current_backward_step 0.165372s |

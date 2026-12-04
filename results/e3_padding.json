@@ -1,0 +1,20 @@
+{
+ "per_sample_valid_tokens": {
+  "n": 2400,
+  "min": 235,
+  "max": 246,
+  "mean": 240.14083333333335,
+  "median": 239.0,
+  "p05": 235,
+  "p95": 246
+ },
+ "pad_fraction_B1": 0.0,
+ "pad_fraction_B2": 0.006557015351413953,
+ "pad_fraction_B4": 0.012484065082998597,
+ "pad_fraction_B8": 0.018377593982913387,
+ "pad_fraction_B16": 0.022121701596264476,
+ "pad_fraction_B32": 0.02334133181497755,
+ "pad_fraction_mixed_B4": 0.17133435760667903,
+ "pad_fraction_mixed_B8": 0.23497414734408117,
+ "pad_fraction_mixed_B16": 0.28557307807657706
+}
