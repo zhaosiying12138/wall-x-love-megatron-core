@@ -71,12 +71,23 @@ class McoreOpts:
     mrope_bf16: bool = True             # the upstream rounds cos/sin to bf16 before applying RoPE
     fp8: bool = False                   # TransformerEngine fp8 GEMMs for the prefix-stream and ViT linears
     fp8_recipe: str = "delayed"         # delayed (DelayedScaling) | block (Float8BlockScaling)
+    nvfp4: bool = False                 # TransformerEngine NVFP4BlockScaling (SR + 2D 16x16) for prefix & ViT linears
 
 
 def _fp8_ctx(o: McoreOpts):
-    """fp8 autocast around TE linear layers only (attention, the action expert, the merger, the action head and
-    the fp32 action preprocessor stay in their own precision).  Requires token counts that are multiples of 16
-    (cuBLASLt fp8 leading-dimension rule), i.e. the static-shape packing with pad16."""
+    """Low-precision TE autocast (NVFP4 or FP8) around TE linear layers only (attention, the action expert,
+    the merger, the action head and the fp32 action preprocessor stay in their own precision).
+    FP8 requires token counts that are multiples of 16; NVFP4 on SM120 requires token counts that are multiples
+    of 32 (cuBLASLt wgrad_gemm rule), enforced by Trainer's static-shape Tp_bud % 32 == 0 budget."""
+    if o.nvfp4:
+        import transformer_engine.pytorch as te
+        from transformer_engine.common.recipe import NVFP4BlockScaling
+        recipe = NVFP4BlockScaling(
+            disable_rht=True,
+            disable_stochastic_rounding=False,
+            disable_2d_quantization=False,
+        )
+        return te.autocast(enabled=True, recipe=recipe)
     if not o.fp8:
         return contextlib.nullcontext()
     import transformer_engine.pytorch as te

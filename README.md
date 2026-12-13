@@ -80,7 +80,7 @@ How the framework's features interact cleanly across modules:
 - **Three execution modes.** `eager`; `--cuda-graph manual` (one micro-batch captured with `torch.cuda.graph`, torch 2.10); `--cuda-graph full` (Megatron-Core's `FullCudaGraphWrapper`: forward, backward, and gradient accumulation of all micro-batches in one graph, torch ≥ 2.14).
 - **Optimizers.** AdamW everywhere (`FusedAdam`), or Megatron-Core's native `TensorParallelMuon` on 2-D matrices chained with AdamW on the rest; optional `--optimizer-cuda-graph`.
 - **Tensor parallelism & Gloo single-GPU emulation.** Attention heads and KV groups, every linear layer, and the vocabulary are split over TP ranks; checkpoints are sliced per rank. Verified numerically at TP = 2 on one GPU over Gloo; switches to NCCL for multi-GPU runs without code changes.
-- **Scoped fp8 GEMMs.** TransformerEngine fp8 (`DelayedScaling` or `Float8BlockScaling`) applied to the prefix stream and ViT linears while keeping attention, the short action stream, the merger, and the fp32 action head in their native precision.
+- **Scoped fp8 & NVFP4 GEMMs.** TransformerEngine fp8 (`DelayedScaling` or `Float8BlockScaling`) and Blackwell **NVFP4** (`--nvfp4`: `NVFP4BlockScaling` with unbiased stochastic rounding + 2D `16×16` weight microscaling, explicit multi-microbatch weight caching, and `Tp_bud % 32 == 0` static shapes compatible with `--cuda-graph full`) applied to the prefix stream and ViT linears while keeping attention, the short action stream, the merger, and the fp32 action head in their native precision.
 - **Activation recomputation.** Whole-layer (`full`, `uniform`), or selective (`core_attn`).
 - **Sequence packing.** Exact THD shapes, or static token budgets (with `pad16` alignment for fp8).
 - **Recipe-driven configuration.** One upstream `TrainConfig` YAML holds model, data, and optimizer settings; CLI flags override it using Megatron-LM's names.
@@ -101,6 +101,7 @@ Median step time per optimizer step on one RTX 5090 Laptop GPU, LIBERO recipe (2
 torch 2.10.0, graph = `--cuda-graph manual`. Additional highlights across the study:
 - **Full capture (torch 2.14.1, `--cuda-graph full`)**: the exact recipe (4 micro-batches × 4 accum) runs as **one** CUDA graph in **317.7 ms** vs. **578.9 ms** for wall-x (**1.82×**); micro-batch 4 runs in 112.9 vs. 187.5 ms (**1.66×**), micro-batch 1 in 79.9 vs. 140.0 ms (**1.75×**).
 - **Compute-bound fp8 (448 px, eager static shapes, torch 2.10)**: fp8 speeds up 448 px B=4 by **1.35×** (`DelayedScaling`, 157.3 ms, **1.79×** vs. wall-x) / **1.38×** (`Float8BlockScaling`, 153.7 ms, **1.83×** vs. wall-x), and 448 px B=8 by **1.32×** (365.0 → **277.3 ms** — where wall-x OOMs on 24 GB).
+- **Blackwell NVFP4 + `FullCudaGraphWrapper` (`--nvfp4 --cuda-graph full`, torch 2.14, `sm_120`)**: combining `Tp_bud % 32 == 0` static packing, `is_first_microbatch` 2D weight caching, and 4-bit stashed-activation compression cuts `T4` (`global_batch = 16`, 256 px) step time to **165.9 ms** (`B=8×2`, **96.4 samples/s**, **95.9% BF16-eq MFU**, `-3.5 GiB` VRAM vs. BF16 graph) and **161.3 ms** (`B=16×1`, **99.2 samples/s**, **98.7% BF16-eq MFU**, **1.58×–1.97×** vs. Megatron-Core BF16, **3.49×–3.59×** vs. wall-x), projecting **1.79×** pure (**107.0% BF16-eq MFU**) / **1.55×** net (with 20% BF16 cool-down) speedup on the full 36-layer `wall-oss-0.5` (**1.99×** pure / **1.66×** net at 448 px), while 3-GEMM operator kernels reach **400.9 TFLOP/s** (**4.65×** over BF16).
 - **TP = 2 mechanism check (one GPU, Gloo)**: per-rank peak memory drops from 14.22 GiB to **7.56 GiB** (vs. 8.08 GiB for wall-x FSDP2 DP=2), with fp32 forward relative error ≤ **8.1e-5** against TP = 1.
 
 Read [Scope and limitations](#scope-and-limitations) before quoting any of this. Gains shrink as the step becomes compute-bound (≈1.3× at the full 36-layer depth, extrapolated), sequence packing buys nothing on a homogeneous single-embodiment dataset (1.25% padding), and Muon costs ≈410 ms/step in both frameworks (2.4× AdamW for wall-x, 3.5× for Megatron-Core) because Newton–Schulz scales with parameter count rather than tokens. All timings come from **one GPU and a depth-truncated proxy**.
@@ -120,7 +121,7 @@ wall_mcore/            general Megatron-Core VLA training framework (~1,900 line
 nvfp4/                 NVFP4 (E2M1) microscaling operators, diagnostics & VLA training ablation suite
   nvfp4_quant.py         two-level NVFP4 E2M1 quantizer (1D/2D 16x16, RTN/SR, Hadamard/RHT, 3-GEMM, pad32), spectral & grad probes
   walloss_utils.py       CRN velocity / t-bucket MSE, 10-step Euler ODE rollout & single-layer perturbation harness
-  exp1..exp6_*.py        layer sensitivity, loss-gap recipes, spectral/EoRA/NTK predictors, RHT & AdamW/Muon, dead-zone SR/EF, 1200-step long-horizon runs
+  exp1..exp8_*.py        layer sensitivity, loss-gap recipes, spectral/EoRA/NTK predictors, RHT & AdamW/Muon, dead-zone SR/EF, 1.2k & 10k long-horizon runs, SM120 performance benchmarks
   run_all.py             isolated-subprocess orchestrator recording results/nvfp4/env_manifest.json
 tests/                 correctness gate (tests/run_all.sh runs framework + NVFP4 unit & empirical verification suites)
 scripts/               environment build, data & checkpoint preparation, experiment matrix & trace scripts
@@ -159,7 +160,7 @@ Megatron-Core (`0.20.1`) is used as a library only (`megatron.core`, no `megatro
 | TransformerEngine 2.21 | `LayerNormLinear`, `Linear`, `RMSNorm` | fused norm + GEMM, GEMM, RMSNorm (through the wrappers above) |
 | | `DotProductAttention` | THD attention kernels; backend by `NVTE_BACKEND` / `--attention-backend` (FlashAttention-2 by default on the tested GPU) |
 | | fused bias + SwiGLU | `bias_activation_fusion` |
-| | `fp8_autocast` with `DelayedScaling` / `Float8BlockScaling` | fp8 GEMMs for the prefix stream and ViT linears |
+| | `fp8_autocast` / `autocast` with `DelayedScaling`, `Float8BlockScaling`, `NVFP4BlockScaling` | fp8 and NVFP4 (`SR + 2D 16×16`) GEMMs for the prefix stream and ViT linears |
 
 Not used by default: sequence parallelism (`--sequence-parallel` flag exposed, untested), pipeline / context / expert parallelism (not wired; `model_type` and `set_input_tensor` hooks are in place), the distributed optimizer (ZeRO-1), `HybridDeviceOptimizer`, Megatron-Core distributed checkpointing, and the fusion switches `masked_softmax_fusion`, `persist_layer_norm`, `gradient_accumulation_fusion`, `apply_rope_fusion` (all off). The `mlp` entry of `--recompute-modules` is accepted for CLI compatibility but has no effect on the custom `MoTLayer`/`VitBlock` modules.
 
@@ -253,6 +254,10 @@ torchrun --standalone --nproc_per_node=1 -m wall_mcore.train --cuda-graph full \
 torchrun --standalone --nproc_per_node=1 -m wall_mcore.train --resolution 448 --fp8 --fp8-recipe block \
     --train-iters 400 --micro-batch-size 4 --global-batch-size 16 --out runs/libero_t4_fp8.json
 
+# High-throughput NVFP4 + Full-iteration CUDA graph (SM120 NVFP4BlockScaling SR+2D + weight caching; torch >= 2.14)
+torchrun --standalone --nproc_per_node=1 -m wall_mcore.train --nvfp4 --cuda-graph full \
+    --train-iters 400 --micro-batch-size 8 --global-batch-size 16 --out runs/libero_t4_nvfp4_full.json
+
 # Native Megatron-Core Muon on 2-D matrices + AdamW on the rest
 torchrun --standalone --nproc_per_node=1 -m wall_mcore.train --optimizer muon \
     --train-iters 400 --micro-batch-size 4 --global-batch-size 16 --out runs/libero_t4_muon.json
@@ -289,6 +294,7 @@ Model, data, and optimizer hyper-parameters come from the recipe (`--config`, up
 | `--attention-backend {auto,flash,fused,unfused}` | `auto` | TransformerEngine attention backend |
 | `--bf16-grads` | off | bf16 gradient buffers instead of fp32 |
 | `--fp8`, `--fp8-recipe {delayed,block}` | off, `delayed` | fp8 GEMMs for the prefix stream and ViT linears (eager, static shapes) |
+| `--nvfp4` | off | Blackwell NVFP4 (`NVFP4BlockScaling`: SR + 2D `16×16` weights, `Tp_bud % 32 == 0` static shapes + multi-microbatch weight caching; compatible with `--cuda-graph manual/full`) |
 | `--cuda-graph {manual,full}` | eager | `full`: `FullCudaGraphWrapper` around the whole forward-backward (torch ≥ 2.14); `manual`: `torch.cuda.graph` around one micro-batch (torch 2.10) |
 | `--optimizer-cuda-graph` | off | capture the optimizer step in a graph too |
 | `--static-shapes`, `--token-budget N` | off, probed | pad every batch to a fixed token budget (needed by CUDA graphs and fp8) |
@@ -346,10 +352,10 @@ The measurement protocol (`wall_mcore/harness.py`): warm-up → Phase A (per-ste
 # Run the NVFP4 operator unit tests + empirical verification & figure-generation checks (~15 s)
 python tests/test_nvfp4_quant.py && python tests/test_nvfp4_study.py
 
-# Regenerate all 13 diagnostic & long-horizon figures from results/nvfp4/*.json -> paper/nvfp4/
+# Regenerate all 16 diagnostic, 10k-horizon & performance figures from results/nvfp4/*.json -> paper/nvfp4/
 python analysis/plot_nvfp4.py --out paper/nvfp4
 
-# Re-run the full GPU experiment suite (exp1..exp5, plus 1,200-step exp6 long-horizon validation)
+# Re-run the full GPU experiment suite (exp1..exp5, plus optional exp6 1.2k-step, exp7 10k-step & exp8 performance)
 python -m nvfp4.run_all --include-exp6
 ```
 
@@ -362,6 +368,8 @@ python -m nvfp4.run_all --include-exp6
 | `exp4_rotation_adamw_vs_muon.py` | 20-way in-GEMM RHT placement × cadence × group-size (`G=16` vs. `G=64`) ablation, persistent rotation (`W' = U W V^T`) equivariance under SGD / Muon (`NS5` FP64 relative error `2.90e-15`) vs. AdamW basis sensitivity and weak-singular noise amplification, plus spherical-normalization autograd Jacobians (`symmetric stopgrad(r)`) |
 | `exp5_gradient_zeroing_outliers.py` | Real `WallOssMcore` heavy-tailed gradient telemetry (`a/24` subnormal dead-zone zeroing `p_newzero`, raw gradient cosine illusion vs. stateful AdamW/Muon update cosine collapse), `40:1` vs. `1000:1` rotated-code trap, `1/K` unbiased SR variance decay (slope `-1.005`), and Error Feedback |
 | `exp6_long_horizon_training.py` | **1,200-step** controlled training across 6 `WallOssMcore` LIBERO-10 recipes and 6 dual-head CE+Flow recipes (identical data-order SHA256 checksums), out-of-timer tensor kurtosis/SQNR/dead-zone probes, and closed-loop late-stage diagnostics with BF16 cool-down / MS-EDEN scale refinement |
+| `exp7_10k_long_horizon.py` | **10,000-step** (`160,000` LIBERO-10 robot trajectories on 783.9M `WallOssMcore` + `320,000` infinite-stream samples across 8 factorial dual-head CE+Flow recipes) ultra-long-horizon validation, diagnosing sub-grid Voronoi drift (`10.9%–12.1%`), step-8,001 switch shock, single-cosine tail integrated-LR starvation (`4.69%`), and Round-3 (`R3`) Zero-Shock Grid Snap / Master Preservation + Momentum Flush + Re-warmed Relaxation Bridge + Polyak-Ruppert Tail EMA |
+| `exp8_nvfp4_performance_vs_bf16.py` | Four-level **RTX 5090 (`sm_120`) NVFP4 performance & MFU benchmark** vs. BF16 and FP8: 3-GEMM rooflines (**400.9 TFLOP/s**, **4.65×**), mixed-precision layer-pair CUDA Graph launch-bubble elimination (**1.68×–2.06×**), end-to-end `WallOssMcore` throughput (**96.4–99.2 samples/s**, **6.03–6.20 steps/s**, **95.9%–98.7% BF16-eq MFU**, `-3.5` to `-3.8 GiB` VRAM), and `T1/T2/T4 → 36-layer (4.16B)` scaling (**1.79×–1.99×** pure / **1.55×–1.66×** net with 20% cool-down) |
 
 ## The baseline measurements
 

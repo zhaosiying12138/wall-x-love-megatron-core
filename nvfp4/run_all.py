@@ -75,6 +75,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261211)
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--include-exp6", action="store_true")
+    parser.add_argument("--include-exp7", action="store_true")
+    parser.add_argument("--include-exp8", action="store_true")
     args = parser.parse_args()
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
@@ -92,6 +94,10 @@ def main() -> None:
     stages = list(STAGES)
     if args.include_exp6:
         stages.append(("exp6", "nvfp4/exp6_long_horizon_training.py", "exp6_long_horizon_training.json"))
+    if args.include_exp7:
+        stages.append(("exp7", "nvfp4/exp7_10k_long_horizon.py", "exp7_10k_long_horizon.json"))
+    if args.include_exp8:
+        stages.append(("exp8", "nvfp4/exp8_nvfp4_performance_vs_bf16.py", "exp8_nvfp4_performance_vs_bf16.json"))
 
     for tag, script_rel, out_name in stages:
         out_path = os.path.join(RESULTS_DIR, out_name)

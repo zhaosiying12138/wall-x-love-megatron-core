@@ -1982,6 +1982,474 @@ def plot_fig13(exp6: Dict[str, Any]) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Fig 14: Exp7 10,000-Step Ultra-Long-Horizon Convergence & R3 Theory Closure
+# ---------------------------------------------------------------------------
+def plot_fig14(exp6: Dict[str, Any], exp7: Dict[str, Any]) -> None:
+    pa = exp7["part_a_walloss_libero10_10k"]["recipes"]
+    pb = exp7["part_b_dual_head_10k"]["recipes"]
+    pa6 = exp6["part_a_walloss_libero10"]["recipes"]
+    pb6 = exp6["part_b_dual_head_ce_vs_flow"]["recipes"]
+    num_steps = exp7["meta"]["num_steps"]
+    anneal_start = int(0.8 * num_steps)
+
+    fig, axes = plt.subplots(2, 2, figsize=(15.8, 10.0))
+    plt.subplots_adjust(hspace=0.36, wspace=0.24)
+
+    # Panel A: WallOssMcore 10,000-step CRN flow_loss (steps 500..10,000) + v_cos inset
+    ax_a = axes[0, 0]
+    ax_a.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09, label="Final 20% BF16 Cool-down (8001-10000)")
+    pa_specs = [
+        ("bf16_baseline", "BF16 Baseline (10k)", PALETTE["dark"], "-", "o"),
+        ("te_nvfp4_all_mot_naive_pad32", "All-MoT Naive (48L, RTN+1D)", PALETTE["orange"], "-.", "^"),
+        ("te_nvfp4_sr2d_prefix_vit", "R1: SR+2D (32L, No Cool-down)", PALETTE["blue"], "--", "s"),
+        ("te_nvfp4_sr2d_prefix_vit_annealed", "R2: SR+2D + Hard Cool-down", PALETTE["purple"], "-.", "d"),
+        ("te_nvfp4_r3_sgdr", "R3: Master-Preserved + Flush + Bridge + EMA", PALETTE["green"], "-", "*"),
+    ]
+    for rk, lbl, col, ls, mk in pa_specs:
+        if rk not in pa:
+            continue
+        hist = pa[rk]["eval_history"]
+        st = [e["step"] for e in hist if e["step"] >= 500]
+        fl = [e["flow_loss"] for e in hist if e["step"] >= 500]
+        msz = 5.2 if rk == "te_nvfp4_r3_sgdr" else 3.4
+        lw = 2.1 if rk == "te_nvfp4_r3_sgdr" else 1.55
+        ax_a.semilogy(st, fl, color=col, ls=ls, marker=mk, ms=msz, lw=lw, label=lbl, markevery=max(1, len(st) // 14))
+
+    bf_end = pa["bf16_baseline"]["final_eval"]["flow_loss"]
+    na_end = pa["te_nvfp4_all_mot_naive_pad32"]["final_eval"]["flow_loss"]
+    r2_end = pa["te_nvfp4_sr2d_prefix_vit_annealed"]["final_eval"]["flow_loss"]
+    r3_end = pa["te_nvfp4_r3_sgdr"]["final_eval"]["flow_loss"]
+    r3_gt = pa["te_nvfp4_r3_sgdr"]["final_eval"]["ode_10step_mae_vs_gt"]
+    bf_gt = pa["bf16_baseline"]["final_eval"]["ode_10step_mae_vs_gt"]
+    ax_a.annotate(
+        f"Step 10k WallOssMcore:\n"
+        f"Naive 48L: {na_end:.5f} (+{(na_end/bf_end-1)*100:.1f}%, v_cos=0.25!)\n"
+        f"R2 Same-LR Ann: {r2_end:.5f} ({(r2_end/bf_end-1)*100:+.1f}%)\n"
+        f"R3 Bridge+EMA: {r3_end:.5f} (GT MAE {r3_gt:.4f}, {(r3_gt/bf_gt-1)*100:+.1f}%)",
+        xy=(10000, r2_end), xytext=(1550, 0.072),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["green"], lw=1.0, connectionstyle="arc3,rad=-0.12"),
+        fontsize=6.7, fontweight="bold", color=PALETTE["dark"],
+        bbox=dict(boxstyle="round,pad=0.24", fc="#ECFDF5", ec=PALETTE["green"], lw=0.8),
+    )
+    ax_a.set_title("A. WallOssMcore (783.9M LIBERO-10) 10,000-Step CRN flow_loss")
+    ax_a.set_xlabel("Optimizer Step (B=8 x accum=2 = 16, 160,000 Trajectories)")
+    ax_a.set_ylabel("CRN Validation flow_loss (log scale)")
+    ax_a.set_xlim(400, num_steps + 250)
+    ax_a.set_ylim(0.0185, 0.185)
+    ax_a.legend(loc="upper right", fontsize=6.3)
+
+    ins_a = ax_a.inset_axes([0.10, 0.08, 0.38, 0.25])
+    for rk, _, col, ls, _ in pa_specs[1:]:
+        if rk not in pa:
+            continue
+        hist = pa[rk]["eval_history"]
+        ins_a.plot([e["step"] for e in hist], [e["v_cos_vs_bf16"] for e in hist], color=col, ls=ls, lw=1.3)
+    ins_a.set_title("Velocity Cosine $v_{\\cos}$ vs BF16", fontsize=6.8)
+    ins_a.set_ylim(0.15, 1.03)
+    ins_a.set_xticks([0, 5000, 10000])
+    ins_a.tick_params(labelsize=6.1)
+
+    # Panel B: WallOssMcore 10-Step Ground-Truth Action Rollout MAE (0..10,000) + Final ODE vs BF16 inset
+    ax_b = axes[0, 1]
+    ax_b.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09, label="Cool-down Window (8001-10000)")
+    for rk, lbl, col, ls, mk in pa_specs:
+        if rk not in pa:
+            continue
+        hist = pa[rk]["eval_history"]
+        st = [e["step"] for e in hist if e["step"] >= 1000]
+        gt_mae = [e["ode_10step_mae_vs_gt"] for e in hist if e["step"] >= 1000]
+        lw = 2.0 if rk in ("te_nvfp4_r3_sgdr", "te_nvfp4_sr2d_prefix_vit_annealed") else 1.5
+        ax_b.plot(st, gt_mae, color=col, ls=ls, marker=mk, ms=3.5, lw=lw, label=lbl, markevery=max(1, len(st) // 12))
+
+    ax_b.annotate(
+        f"R3 Full-Model EMA + Bridge:\nLowest 10-Step GT Action MAE = {r3_gt:.4f}\n({(r3_gt/bf_gt-1)*100:+.1f}% vs BF16 {bf_gt:.4f}; Spikes: 36 vs 46)",
+        xy=(10000, r3_gt), xytext=(1250, 0.136),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["green"], lw=1.0, connectionstyle="arc3,rad=0.08"),
+        fontsize=6.8, fontweight="bold", color=PALETTE["dark"],
+        bbox=dict(boxstyle="round,pad=0.24", fc="#ECFDF5", ec=PALETTE["green"], lw=0.8),
+    )
+    ax_b.set_title("B. WallOssMcore 10,000-Step 10-Step ODE Rollout MAE vs. Ground Truth")
+    ax_b.set_xlabel("Optimizer Step (1,000-10,000)")
+    ax_b.set_ylabel("10-Step Euler ODE MAE vs. True Action $\\|\\hat{a}_1 - a_{\\mathrm{GT}}\\|_1$")
+    ax_b.set_xlim(900, num_steps + 220)
+    ax_b.set_ylim(0.128, 0.312)
+    ax_b.legend(loc="upper right", fontsize=6.3)
+
+    # Panel C: DualHeadProxyModel 10,000-Step High-t (t >= 0.75) Velocity MSE & Step-8001 Shock
+    ax_c = axes[1, 0]
+    ax_c.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09)
+    pb_specs = [
+        ("bf16", "BF16 Reference (10k)", PALETTE["dark"], "-"),
+        ("naive", "NVFP4-Naive (RTN+1D)", PALETTE["vermillion"], "--"),
+        ("mixed_rht", "R1: Mixed+RHT (No Cool-down)", PALETTE["blue"], "-."),
+        ("mixed_rht_annealed", "R2: Hard Cool-down (Shock!)", PALETTE["purple"], "--"),
+        ("mixed_rht_r3_sgdr", "R3-SGDR: Grid Snap + Decoupled Bridge", PALETTE["green"], "-"),
+        ("mixed_rht_r3_opp_bridge", "R3-OPP: Full-Backbone Re-warmed Bridge", PALETTE["navy"], ":"),
+    ]
+    for rk, lbl, col, ls in pb_specs:
+        if rk not in pb:
+            continue
+        hist = pb[rk]["eval_history"]
+        st = [e["step"] for e in hist if e["step"] >= 1000]
+        vh = [e["v_mse_t_ge_075"] for e in hist if e["step"] >= 1000]
+        lw = 2.0 if "r3" in rk else 1.55
+        ax_c.semilogy(st, vh, color=col, ls=ls, lw=lw, label=lbl)
+
+    v8000_r2 = next(e["v_mse_t_ge_075"] for e in pb["mixed_rht_annealed"]["eval_history"] if e["step"] == 8000)
+    v8001_r2 = next(e["v_mse_t_ge_075"] for e in pb["mixed_rht_annealed"]["eval_history"] if e["step"] == 8001)
+    v8001_r3 = next(e["v_mse_t_ge_075"] for e in pb["mixed_rht_r3_sgdr"]["eval_history"] if e["step"] == 8001)
+    ax_c.annotate(
+        f"Step 8001 Basin Shock:\nR2: {v8000_r2:.4f} -> {v8001_r2:.4f} (+{(v8001_r2/v8000_r2-1)*100:.1f}%)\n"
+        f"R3 Grid Snap: -> {v8001_r3:.4f} ({(v8001_r3/v8000_r2-1)*100:+.1f}%)",
+        xy=(8001, v8001_r2), xytext=(3700, 0.145),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["purple"], lw=1.0),
+        fontsize=7.0, fontweight="bold", color=PALETTE["dark"],
+        bbox=dict(boxstyle="round,pad=0.24", fc="#FFF5F0", ec=PALETTE["vermillion"], lw=0.8),
+    )
+    ax_c.set_title("C. Dual-Head 10,000-Step High-$t$ ($t\\geq 0.75$) Velocity MSE & R3 Closure")
+    ax_c.set_xlabel("Optimizer Step (B=32, 320,000 Samples)")
+    ax_c.set_ylabel("High-$t$ Velocity MSE (log scale)")
+    ax_c.set_xlim(900, num_steps + 250)
+    ax_c.legend(loc="lower left", fontsize=6.3)
+
+    # Panel D: 1,200-Step vs 10,000-Step Horizon Scaling Comparison (Why 1.2k Conclusions Needed R3)
+    ax_d = axes[1, 1]
+    cats = [
+        "WallOss\nNaive 48L\nflow Gap (%)",
+        "WallOss\nR2 Cool-down\nflow Gap (%)",
+        "WallOss\nR3 Bridge+EMA\nGT MAE Gap (%)",
+        "DualHead\nR1 No-Ann\nx_loss Gap (%)",
+        "DualHead\nR2 Hard-Ann\nx_loss Gap (%)",
+        "DualHead\nR3 Bridge\nx_loss Gap (%)",
+    ]
+    g_1k2 = [
+        pa6["te_nvfp4_all_mot_naive_pad32"]["final_gaps_vs_bf16"]["rel_flow_loss_gap"] * 100.0,
+        pa6["te_nvfp4_sr2d_prefix_vit_annealed"]["final_gaps_vs_bf16"]["rel_flow_loss_gap"] * 100.0,
+        (pa6["te_nvfp4_sr2d_prefix_vit_annealed"]["final_eval"]["ode_10step_mae_vs_gt"] / pa6["bf16_baseline"]["final_eval"]["ode_10step_mae_vs_gt"] - 1.0) * 100.0,
+        pb6["mixed_rht"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+        pb6["mixed_rht_annealed"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+        pb6["mixed_rht_annealed"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+    ]
+    g_10k = [
+        pa["te_nvfp4_all_mot_naive_pad32"]["final_gaps_vs_bf16"]["rel_flow_loss_gap"] * 100.0,
+        pa["te_nvfp4_sr2d_prefix_vit_annealed"]["final_gaps_vs_bf16"]["rel_flow_loss_gap"] * 100.0,
+        (r3_gt / bf_gt - 1.0) * 100.0,
+        pb["mixed_rht"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+        pb["mixed_rht_annealed"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+        pb["mixed_rht_r3_opp_bridge"]["final_gaps_vs_bf16"]["rel_x_loss_gap"] * 100.0,
+    ]
+    xd = np.arange(len(cats))
+    wd = 0.35
+    b_1k = ax_d.bar(xd - wd / 2, g_1k2, width=wd, color=PALETTE["sky"], alpha=0.90, label="1,200-Step Horizon (Exp6)")
+    b_10 = ax_d.bar(xd + wd / 2, g_10k, width=wd, color=PALETTE["green"], alpha=0.90, label="10,000-Step Horizon (Exp7)")
+    ax_d.axhline(0.0, color=PALETTE["dark"], lw=0.85)
+    for bars, arr in [(b_1k, g_1k2), (b_10, g_10k)]:
+        for b, v in zip(bars, arr):
+            s = f"{v:+.1f}%" if abs(v) >= 1.0 else f"{v:+.2f}%"
+            va = "bottom" if v >= 0 else "top"
+            yp = v * 1.15 + 0.08 if v > 0.5 else (v + 0.08 if v >= 0 else v * 1.18 - 0.12)
+            ax_d.text(b.get_x() + b.get_width() / 2, yp, s, ha="center", va=va, fontsize=6.3, fontweight="bold", rotation=90)
+    ax_d.set_yscale("symlog", linthresh=1.0)
+    ax_d.set_ylim(-140, 5200)
+    ax_d.set_xticks(xd)
+    ax_d.set_xticklabels(cats, fontsize=7.2)
+    ax_d.set_ylabel("Relative Loss Gap vs. BF16 (%, symlog)")
+    ax_d.set_title("D. 1,200-Step vs. 10,000-Step Gap Scaling & R3 Upgrade Impact")
+    ax_d.legend(loc="upper left", fontsize=7.3)
+
+    save_fig(fig, "fig14_10k_horizon_convergence_and_r3.png")
+
+
+# ---------------------------------------------------------------------------
+# Fig 15: Exp7 10,000-Step Sub-Grid STE Drift, LR Budget Law & Thermal Telemetry
+# ---------------------------------------------------------------------------
+def plot_fig15(exp7: Dict[str, Any]) -> None:
+    pa = exp7["part_a_walloss_libero10_10k"]["recipes"]
+    pb = exp7["part_b_dual_head_10k"]["recipes"]
+    num_steps = exp7["meta"]["num_steps"]
+    anneal_start = int(0.8 * num_steps)
+    r3_key_a = "te_nvfp4_r3_sgdr" if "te_nvfp4_r3_sgdr" in pa else "te_nvfp4_sr2d_prefix_vit_annealed"
+
+    fig, axes = plt.subplots(2, 2, figsize=(15.8, 10.0))
+    plt.subplots_adjust(hspace=0.37, wspace=0.25)
+
+    # Panel A: Sub-Grid STE Drift ||W - Q_2D(W)||_F / ||W||_F across 10,000 steps + Switch Shock inset
+    ax_a = axes[0, 0]
+    ax_a.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09)
+    drift_specs = [
+        (pa["te_nvfp4_sr2d_prefix_vit"]["tensor_probes"], "WallOss R1 Pure NVFP4 (12.1% Voronoi Residual)", PALETTE["blue"], "--"),
+        (pa[r3_key_a]["tensor_probes"], "WallOss R3 Master-Preserved Cool-down", PALETTE["green"], "-"),
+        (pb["mixed_rht_annealed"]["tensor_probes"], "DualHead R2 Hard Switch (Un-snapped 10.9% Drift)", PALETTE["purple"], "-."),
+        (pb["mixed_rht_r3_sgdr"]["tensor_probes"], "DualHead R3-SGDR (Snapped W <- Q_2D(W) at 8001)", PALETTE["vermillion"], "-"),
+    ]
+    for tps, lbl, col, ls in drift_specs:
+        st = [t["step"] for t in tps]
+        dr = [t["summary"]["mean_ste_subgrid_drift_rel_fro"] * 100.0 for t in tps]
+        ax_a.plot(st, dr, color=col, ls=ls, marker="o", ms=3.2, lw=1.7, label=lbl)
+
+    ax_a.set_title("A. 10,000-Step Sub-Grid Voronoi Distance $\\|W_t - Q_{\\mathrm{2D}}(W_t)\\|_F / \\|W_t\\|_F$")
+    ax_a.set_xlabel("Probe Step")
+    ax_a.set_ylabel("Sub-Grid Distance (%)")
+    ax_a.set_ylim(6.0, 14.8)
+    ax_a.legend(loc="lower left", fontsize=6.6)
+
+    ins_a = ax_a.inset_axes([0.55, 0.50, 0.42, 0.42])
+    sw_modes = ["mixed_rht_annealed", "mixed_rht_r3_grid_snap_tail", "mixed_rht_r3_sgdr"]
+    sw_lbls = ["R2 Hard", "R3 Snap", "R3-SGDR"]
+    sw_vals = [pb[m]["stability_summary"]["instant_switch_loss_jump"] * 1e3 for m in sw_modes]
+    sw_cols = [PALETTE["vermillion"] if v > 0 else PALETTE["green"] for v in sw_vals]
+    bsw = ins_a.bar(np.arange(len(sw_modes)), sw_vals, color=sw_cols, width=0.52, alpha=0.88)
+    ins_a.axhline(0.0, color=PALETTE["dark"], lw=0.8)
+    for b, v in zip(bsw, sw_vals):
+        ins_a.text(b.get_x() + b.get_width() / 2, v + (0.12 if v >= 0 else -0.32), f"{v:+.2f}",
+                   ha="center", va="bottom" if v >= 0 else "top", fontsize=6.2, fontweight="bold")
+    ins_a.set_xticks(np.arange(len(sw_modes)))
+    ins_a.set_xticklabels(sw_lbls, fontsize=6.4)
+    ins_a.set_ylim(min(sw_vals) * 1.55, max(sw_vals) * 1.45)
+    ins_a.set_title("Step-8001 Loss Shock ($\\times 10^{-3}$)", fontsize=6.8)
+    ins_a.tick_params(labelsize=6.1)
+
+    # Panel B: Learning-Rate Schedule & Tail Integrated-LR Budget Starvation (4.69% vs R3 Bridge)
+    ax_b = axes[0, 1]
+    ax_b.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09)
+    lr_specs = [
+        (pb["mixed_rht_annealed"]["per_step"], "R2 Standard Cosine Tail (4.69% LR Budget)", PALETTE["purple"], "--"),
+        (pb["mixed_rht_r3_grid_snap_tail"]["per_step"], "R3-Snap Mild Tail (0.25x Peak)", PALETTE["blue"], "-."),
+        (pb["mixed_rht_r3_sgdr"]["per_step"], "R3-SGDR Backbone Bridge (0.38x Peak)", PALETTE["green"], "-"),
+        (pb["mixed_rht_r3_opp_bridge"]["per_step"], "R3-OPP Re-warmed Bridge (0.65x Peak)", PALETTE["vermillion"], "-"),
+    ]
+    tail_shares = []
+    for ps, lbl, col, ls in lr_specs:
+        st = [r["step"] for r in ps[::10]]
+        lrs = [r["lr"] * 1e4 for r in ps[::10]]
+        tot_int = sum(r["lr"] for r in ps)
+        tail_int = sum(r["lr"] for r in ps[anneal_start:])
+        tail_shares.append(100.0 * tail_int / max(tot_int, 1e-12))
+        ax_b.plot(st, lrs, color=col, ls=ls, lw=1.75, label=lbl)
+
+    ax_b.set_title("B. Single-Cosine Tail LR Starvation vs. R3 Re-warmed Relaxation Bridge")
+    ax_b.set_xlabel("Optimizer Step (1-10,000)")
+    ax_b.set_ylabel("Learning Rate ($\\times 10^{-4}$)")
+    ax_b.legend(loc="upper right", fontsize=6.5)
+
+    ins_b = ax_b.inset_axes([0.12, 0.12, 0.42, 0.32])
+    b_sh = ins_b.bar(np.arange(len(tail_shares)), tail_shares,
+                     color=[PALETTE["purple"], PALETTE["blue"], PALETTE["green"], PALETTE["vermillion"]], width=0.55)
+    for b, v in zip(b_sh, tail_shares):
+        ins_b.text(b.get_x() + b.get_width() / 2, v + 0.4, f"{v:.1f}%", ha="center", va="bottom", fontsize=6.3, fontweight="bold")
+    ins_b.set_xticks(np.arange(len(tail_shares)))
+    ins_b.set_xticklabels(["R2 Cos", "R3-Snap", "R3-SGDR", "R3-OPP"], fontsize=6.2)
+    ins_b.set_ylim(0, max(tail_shares) * 1.28)
+    ins_b.set_title("Tail $[0.8T, T]$ LR Budget Share (%)", fontsize=6.8)
+    ins_b.tick_params(labelsize=6.0)
+
+    # Panel C: 10,000-Step WallOssMcore Gradient SQNR (dB) & RTN Dead-Zone Persistence
+    ax_c = axes[1, 0]
+    ax_c.axvspan(anneal_start, num_steps, color=PALETTE["green"], alpha=0.09, label="BF16 Cool-down (+4.1 dB Grad SQNR)")
+    for rk, lbl, col, ls in [
+        ("bf16_baseline", "BF16 Baseline (CF Probe)", PALETTE["dark"], ":"),
+        ("te_nvfp4_sr2d_prefix_vit", "R1 Pure NVFP4 (Un-annealed)", PALETTE["blue"], "--"),
+        (r3_key_a, "R3 Refined NVFP4 + Bridge Cool-down", PALETTE["green"], "-"),
+    ]:
+        tps = pa[rk]["tensor_probes"]
+        ax_c.plot([t["step"] for t in tps], [t["summary"]["mean_grad_sqnr_db"] for t in tps],
+                  color=col, ls=ls, marker="o", ms=3.2, lw=1.75, label=f"{lbl} Grad SQNR")
+        ax_c.plot([t["step"] for t in tps], [t["summary"]["mean_act_sqnr_db"] for t in tps],
+                  color=col, ls="-.", lw=1.1, alpha=0.75)
+
+    ax_c.set_title("C. WallOssMcore 10,000-Step Gradient & Activation SQNR (dB)")
+    ax_c.set_xlabel("Probe Step (Every 500 Steps)")
+    ax_c.set_ylabel("Mean Layer SQNR (dB)")
+    ax_c.set_ylim(16.5, 26.5)
+    ax_c.legend(loc="lower left", fontsize=6.8)
+
+    # Panel D: Laptop RTX 5090 10,000-Step Hardware Safety & Thermal Telemetry
+    ax_d = axes[1, 1]
+    therm = pa[r3_key_a].get("gpu_thermals") or pa["te_nvfp4_sr2d_prefix_vit_annealed"].get("gpu_thermals", [])
+    t_steps = [r["step"] for r in therm if r.get("temp_c", 0) > 0]
+    t_temps = [r["temp_c"] for r in therm if r.get("temp_c", 0) > 0]
+    t_pwrs = [r["power_w"] for r in therm if r.get("temp_c", 0) > 0]
+    ax_d.plot(t_steps, t_temps, color=PALETTE["vermillion"], lw=1.6, label="GPU Core Temp ($^\\circ$C)")
+    ax_d.axhline(75.0, color=PALETTE["wine"], ls="--", lw=1.2, label="75$^\\circ$C Watchdog Interlock")
+    ax_d.set_ylim(54, 82)
+    ax_d.set_xlabel("Optimizer Step (1-10,000)")
+    ax_d.set_ylabel("GPU Temperature ($^\\circ$C)", color=PALETTE["vermillion"])
+    ax_d.set_title(
+        f"D. Laptop RTX 5090 10,000-Step Safety Telemetry (Peak VRAM: {pa[r3_key_a]['peak_vram_mib']/1024:.2f} GiB)"
+    )
+
+    ax_d2 = ax_d.twinx()
+    ax_d2.spines["top"].set_visible(False)
+    ax_d2.plot(t_steps, _rolling_mean(t_pwrs, window=5), color=PALETTE["blue"], ls=":", lw=1.4, alpha=0.85, label="5-Sample Avg Power (W)")
+    ax_d2.set_ylabel("Board Power Draw (W)", color=PALETTE["blue"])
+    ax_d2.set_ylim(40, 210)
+    lines1, labels1 = ax_d.get_legend_handles_labels()
+    lines2, labels2 = ax_d2.get_legend_handles_labels()
+    ax_d.legend(lines1 + lines2, labels1 + labels2, loc="lower right", fontsize=7.0)
+
+    save_fig(fig, "fig15_10k_telemetry_and_subgrid_drift.png")
+
+
+# ---------------------------------------------------------------------------
+# Fig 16: Exp8 RTX 5090 NVFP4 Extreme Performance, MFU & 36-Layer Scaling
+# ---------------------------------------------------------------------------
+def plot_fig16(exp8: Dict[str, Any]) -> None:
+    l1 = exp8["level1_3gemm_operator_benchmarks"]
+    l2 = exp8["level2_mixed_precision_layer_pair_benchmarks"]
+    l3 = exp8["level3_end_to_end_walloss_mcore_256px"]
+    l4 = exp8["level4_depth_scaling_and_36layer_projection"]
+    wf = exp8["optimization_waterfall_256px_gbs16"]
+    bf16_peak = exp8["meta"]["calibrated_peaks_tflops"]["bf16_gemm_peak_tflops"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(16.0, 10.2))
+    plt.subplots_adjust(hspace=0.38, wspace=0.24)
+
+    # Panel A: Level 1 3-GEMM Operator Roofline (Fwd+Dgrad+Wgrad TFLOP/s)
+    ax_a = axes[0, 0]
+    gemm_keys = [
+        ("LM fc1 @B4x256px", "LM fc1\n256px B=4"),
+        ("LM fc1 @B8x256px", "LM fc1\n256px B=8"),
+        ("ViT fc1 @B4x448px", "ViT fc1\n448px B=4"),
+        ("LM fc1 @B4x448px", "LM fc1\n448px B=4"),
+        ("LM fc1 @B8x448px", "LM fc1\n448px B=8"),
+        ("Large Square 8192", "Square\n8192^3 Peak"),
+    ]
+    xg = np.arange(len(gemm_keys))
+    wg = 0.25
+    tf_bf = [l1[k]["bf16"]["tflops"] for k, _ in gemm_keys]
+    tf_f8 = [l1[k]["fp8_block"]["tflops"] for k, _ in gemm_keys]
+    tf_f4 = [l1[k]["nvfp4_wcache"]["tflops"] for k, _ in gemm_keys]
+    sp_f4 = [l1[k]["nvfp4_wcache"]["speedup_vs_bf16"] for k, _ in gemm_keys]
+
+    ax_a.bar(xg - wg, tf_bf, width=wg, color=PALETTE["dark"], alpha=0.88, label="BF16 Tensor Core")
+    ax_a.bar(xg, tf_f8, width=wg, color=PALETTE["sky"], alpha=0.90, label="FP8 BlockScaling (TE)")
+    b_f4 = ax_a.bar(xg + wg, tf_f4, width=wg, color=PALETTE["green"], alpha=0.92, label="NVFP4 SR+2D + w-cache (TE)")
+    ax_a.axhline(bf16_peak, color=PALETTE["wine"], ls=":", lw=1.1, label=f"Calibrated BF16 Peak ({bf16_peak:.1f} TF/s)")
+    for b, tf, sp in zip(b_f4, tf_f4, sp_f4):
+        ax_a.text(b.get_x() + b.get_width() / 2, tf + 6.0, f"{tf:.0f}\n({sp:.2f}x)",
+                  ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=PALETTE["green"])
+    ax_a.set_xticks(xg)
+    ax_a.set_xticklabels([lbl for _, lbl in gemm_keys], fontsize=7.6)
+    ax_a.set_ylim(0, max(tf_f4) * 1.23)
+    ax_a.set_ylabel("Achieved 3-GEMM Throughput (TFLOP/s)")
+    ax_a.set_title("A. Level-1 Operator Roofline (Fwd+Dgrad+Wgrad incl. Dynamic Quant+SR)")
+    ax_a.legend(loc="upper left", fontsize=7.0)
+
+    # Panel B: Level 2 Mixed-Precision Layer Pair (MoTLayer + VitBlock) Launch-Bubble Elimination
+    ax_b = axes[0, 1]
+    l2_keys = [
+        ("256px_B4", "256px\nB=4"),
+        ("256px_B8", "256px\nB=8"),
+        ("256px_B16", "256px\nB=16"),
+        ("448px_B4", "448px\nB=4"),
+        ("448px_B8", "448px\nB=8"),
+    ]
+    xl2 = np.arange(len(l2_keys))
+    wl2 = 0.24
+    sp_fp8 = [l2[k]["fp8_speedup_vs_bf16_eager"] for k, _ in l2_keys]
+    sp_fp4_e = [l2[k]["nvfp4_eager_speedup_vs_bf16_eager"] for k, _ in l2_keys]
+    sp_fp4_best = [
+        l2[k]["nvfp4_graph_speedup_vs_bf16_graph"] if k != "448px_B8" else l2[k]["nvfp4_eager_speedup_vs_bf16_eager"]
+        for k, _ in l2_keys
+    ]
+    ax_b.axhline(1.0, color=PALETTE["dark"], ls="--", lw=1.0, label="BF16 Baseline (1.00x)")
+    ax_b.bar(xl2 - wl2, sp_fp8, width=wl2, color=PALETTE["sky"], alpha=0.88, label="FP8 Block + w-cache (Eager)")
+    b_e = ax_b.bar(xl2, sp_fp4_e, width=wl2, color=PALETTE["blue"], alpha=0.88, label="NVFP4 SR+2D + w-cache (Eager)")
+    b_g = ax_b.bar(xl2 + wl2, sp_fp4_best, width=wl2, color=PALETTE["green"], alpha=0.92, label="NVFP4 SR+2D + w-cache (+CUDA Graph)")
+    for b, v in zip(b_g, sp_fp4_best):
+        ax_b.text(b.get_x() + b.get_width() / 2, v + 0.035, f"{v:.2f}x", ha="center", va="bottom",
+                  fontsize=7.3, fontweight="bold", color=PALETTE["green"])
+    bub_b4 = l2["256px_B4"]["cuda_graph_bubble_saved_ms"]
+    ax_b.annotate(
+        f"CUDA Graph kills {bub_b4:.2f} ms/layer\nlaunch bubble at B=4:\n{sp_fp4_e[0]:.2f}x -> {sp_fp4_best[0]:.2f}x!",
+        xy=(0 + wl2, sp_fp4_best[0]), xytext=(0.22, 2.26),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["green"], lw=1.1),
+        fontsize=7.1, fontweight="bold", color=PALETTE["dark"],
+        bbox=dict(boxstyle="round,pad=0.24", fc="#ECFDF5", ec=PALETTE["green"], lw=0.8),
+    )
+    ax_b.set_xticks(xl2)
+    ax_b.set_xticklabels([lbl for _, lbl in l2_keys], fontsize=8.0)
+    ax_b.set_ylim(0, 2.68)
+    ax_b.set_ylabel("Speedup over BF16 (MoTLayer + VitBlock)")
+    ax_b.set_title("B. Level-2 Mixed-Precision Layer Pair Speedup (incl. BF16 Action & Attn)")
+    ax_b.legend(loc="lower right", fontsize=6.9)
+
+    # Panel C: Level 3 End-to-End WallOssMcore (783.9M, global_batch=16) Throughput Waterfall
+    ax_c = axes[1, 0]
+    wf_short = [
+        "wall-x\nFSDP2 BF16\n(B=4x4)",
+        "MCore BF16\nFullGraph\n(B=4x4)",
+        "Unopt Py-pad32\nNVFP4 Eager\n(Exp6 B=4x4)",
+        "NVFP4 Eager\n+wcache+pad32\n(B=8x2)",
+        "NVFP4\nFullGraph\n(B=8x2, 15.4G)",
+        "NVFP4\nFullGraph\n(B=16x1, 17.7G)",
+    ]
+    wf_sps = [r["samples_per_sec"] for r in wf]
+    wf_stps = [r["steps_per_sec"] for r in wf]
+    wf_ms = [r["step_ms"] for r in wf]
+    wf_sp = [r["speedup_vs_mcore_bf16_b4"] for r in wf]
+    wf_cols = [PALETTE["gray"], PALETTE["dark"], PALETTE["vermillion"], PALETTE["blue"], PALETTE["green"], PALETTE["navy"]]
+    xw = np.arange(len(wf))
+    bwf = ax_c.bar(xw, wf_sps, width=0.56, color=wf_cols, alpha=0.90)
+    for b, sps, stp, ms_v, sp_v in zip(bwf, wf_sps, wf_stps, wf_ms, wf_sp):
+        ax_c.text(
+            b.get_x() + b.get_width() / 2, sps + 1.8,
+            f"{sps:.1f} samp/s\n{stp:.2f} step/s\n({ms_v:.0f}ms, {sp_v:.2f}x)",
+            ha="center", va="bottom", fontsize=6.3, fontweight="bold",
+        )
+    ax_c.set_xticks(xw)
+    ax_c.set_xticklabels(wf_short, fontsize=7.0)
+    ax_c.set_ylim(0, max(wf_sps) * 1.34)
+    ax_c.set_ylabel("Training Throughput (samples/s @ global_batch=16)")
+    ax_c.set_title("C. End-to-End WallOssMcore (783.9M) Optimization Waterfall & Throughput")
+
+    # Panel D: BF16-Equivalent MFU (%) & Full 36-Layer wall-oss-0.5 (4.16B) Projection
+    ax_d = axes[1, 1]
+    p36_256 = l4["full_36_layer_4_16B_projection_256px"]
+    mfu_entries = [
+        ("wall-x\nFSDP2\n(T4 BF16)", wf[0]["bf16_eq_mfu_pct"], PALETTE["gray"]),
+        ("MCore\nB=4x4\n(T4 BF16)", wf[1]["bf16_eq_mfu_pct"], PALETTE["dark"]),
+        ("MCore\nB=8x2\n(T4 BF16)", l3["mcore_bf16_fullgraph_B8x2"]["bf16_equivalent_mfu_pct"], PALETTE["dark"]),
+        ("MCore\nB=8x2\n(T4 NVFP4)", l3["mcore_nvfp4_fullgraph_B8x2"]["bf16_equivalent_mfu_pct"], PALETTE["blue"]),
+        ("MCore\nB=16x1\n(T4 NVFP4)", l3["mcore_nvfp4_fullgraph_B16x1"]["bf16_equivalent_mfu_pct"], PALETTE["green"]),
+        ("Full 36L\n4.16B\n(BF16)", p36_256["bf16_fullgraph"]["bf16_equivalent_mfu_pct"], PALETTE["dark"]),
+        ("Full 36L\n4.16B\n(R3 80/20)", p36_256["nvfp4_r3_80_20_cooldown_net"]["bf16_equivalent_mfu_pct"], PALETTE["purple"]),
+        ("Full 36L\n4.16B\n(Pure FP4)", p36_256["nvfp4_fullgraph_pure"]["bf16_equivalent_mfu_pct"], PALETTE["green"]),
+    ]
+    xm = np.arange(len(mfu_entries))
+    mfu_vals = [v for _, v, _ in mfu_entries]
+    bm = ax_d.bar(xm, mfu_vals, width=0.56, color=[c for _, _, c in mfu_entries], alpha=0.90)
+    ax_d.axhline(100.0, color=PALETTE["wine"], ls="--", lw=1.2, label="100% BF16 Tensor Core Peak Ceiling")
+    for b, v in zip(bm, mfu_vals):
+        ax_d.text(
+            b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}%",
+            ha="center", va="bottom", fontsize=7.0, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.86),
+        )
+
+    sp36_256_pure = p36_256["pure_speedup_vs_bf16"]
+    sp36_256_net = p36_256["net_80_20_cooldown_speedup_vs_bf16"]
+    sp36_448_pure = l4["full_36_layer_4_16B_projection_448px"]["pure_speedup_vs_bf16"]
+    sp36_448_net = l4["full_36_layer_4_16B_projection_448px"]["net_80_20_cooldown_speedup_vs_bf16"]
+    ax_d.text(
+        0.03, 0.94,
+        f"Full 36-Layer wall-oss-0.5 (4.16B) Speedup vs BF16:\n"
+        f"• 256px: {sp36_256_pure:.2f}x pure ({p36_256['nvfp4_fullgraph_pure']['samples_per_sec']:.1f} vs {p36_256['bf16_fullgraph']['samples_per_sec']:.1f} samp/s) | {sp36_256_net:.2f}x w/ 20% R3 Cool-down\n"
+        f"• 448px: {sp36_448_pure:.2f}x pure | {sp36_448_net:.2f}x w/ 20% R3 Cool-down",
+        transform=ax_d.transAxes, va="top", ha="left", fontsize=7.1, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.28", fc="#F8FAFC", ec=PALETTE["green"], lw=0.9),
+    )
+    ax_d.set_xticks(xm)
+    ax_d.set_xticklabels([lbl for lbl, _, _ in mfu_entries], fontsize=6.8)
+    ax_d.set_ylim(0, 134)
+    ax_d.set_ylabel("BF16-Equivalent MFU (%)")
+    ax_d.set_title("D. BF16-Equivalent MFU (%) & Full 36-Layer (4.16B) Depth Scaling")
+    ax_d.legend(loc="lower right", fontsize=7.0)
+
+    save_fig(fig, "fig16_nvfp4_performance_mfu_and_scaling.png")
+
+
+# ---------------------------------------------------------------------------
 # Main Entrypoint
 # ---------------------------------------------------------------------------
 def main() -> None:
@@ -2014,6 +2482,14 @@ def main() -> None:
     plot_fig11(exp6)
     plot_fig12(exp6)
     plot_fig13(exp6)
+
+    if (RESULTS_DIR / "exp7_10k_long_horizon.json").exists():
+        exp7 = load_json("exp7_10k_long_horizon.json")
+        plot_fig14(exp6, exp7)
+        plot_fig15(exp7)
+    if (RESULTS_DIR / "exp8_nvfp4_performance_vs_bf16.json").exists():
+        exp8 = load_json("exp8_nvfp4_performance_vs_bf16.json")
+        plot_fig16(exp8)
 
     generated = sorted(FIG_DIR.glob("fig*.png"))
     print(f"Generated {len(generated)} figures in {FIG_DIR}:")

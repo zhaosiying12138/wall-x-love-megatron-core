@@ -92,7 +92,8 @@ def model_options(args, lm_layers: int, vit_layers: int, fullatt_block_indexes) 
                      tp_size=args.tensor_model_parallel_size, sequence_parallel=args.sequence_parallel,
                      recompute_granularity=args.recompute_granularity,
                      recompute_modules=tuple(m for m in args.recompute_modules.split(",") if m),
-                     attention_backend=args.attention_backend, fp8=args.fp8, fp8_recipe=args.fp8_recipe)
+                     attention_backend=args.attention_backend, fp8=args.fp8, fp8_recipe=args.fp8_recipe,
+                     nvfp4=bool(getattr(args, "nvfp4", False)))
 
 
 def load_model(model_config, opts: McoreOpts, vocab: int, tokens: Dict[str, int], ckpt: str):
@@ -234,8 +235,10 @@ def train_step(trainer: "Trainer"):
         trainer.ddp.zero_grad_buffer()                 # Megatron-LM's train_step: DDP grad buffers first, then
         if trainer.optimizer is not None:
             trainer.optimizer.zero_grad()              # the optimizer's own .grad
+        trainer._micro_idx = 0
         losses_reduced = trainer.forward_backward_func(
-            forward_step_func=forward_step, data_iterator=iter([trainer.pack(b) for b in batches]),
+            forward_step_func=trainer.forward_step if trainer._te_mods else forward_step,
+            data_iterator=iter([trainer.pack(b) for b in batches]),
             model=[trainer.ddp], num_microbatches=trainer.num_microbatches, seq_length=trainer.token_budget,
             micro_batch_size=trainer.micro_batch_size, decoder_seq_length=trainer.token_budget, forward_only=False)
         last = losses_reduced[-1] if losses_reduced else None      # loss_reduced of each micro-batch
@@ -270,7 +273,10 @@ class Trainer:
         self.micro_batch_size = int(args.micro_batch_size or hp.batch_size_per_gpu)
         self.graph = args.cuda_graph
         self.fp8 = bool(args.fp8)
-        self.static = bool(args.static_shapes or self.graph or self.fp8)     # graphs and fp8 need static shapes
+        self.nvfp4 = bool(getattr(args, "nvfp4", False))
+        if self.fp8 and self.nvfp4:
+            raise ValueError("--fp8 and --nvfp4 are mutually exclusive")
+        self.static = bool(args.static_shapes or self.graph or self.fp8 or self.nvfp4)
 
         # distributed state first: the model and the data loader both read the parallel state
         initialize_distributed(args.seed, args.tensor_model_parallel_size, shared_gpu=args.shared_gpu,
@@ -331,12 +337,30 @@ class Trainer:
         self.token_budget = int(args.token_budget) if args.token_budget else None
         self.sentence_budget = 0
         if self.static and not self.token_budget:
-            mx, ms = 0, 0
+            mx, ms, mx_tp, ta_fixed = 0, 0, 0, 0
             for b in self._probe(probe_batches):
-                mx = max(mx, int(b["attention_mask"].sum()))
+                am = b["attention_mask"].bool()
+                act = b["moe_token_types"].bool() & am
+                mx = max(mx, int(am.sum()))
                 ms = max(ms, int(b["input_ids"].shape[1]))
-            self.token_budget = int(math.ceil(mx / 64) * 64) + (64 if self.fp8 else 0)   # fp8: slack to round the prefix stream up to a multiple of 16
+                mx_tp = max(mx_tp, int((am & ~act).sum()))
+                ta_fixed = int(act.sum())
+                if self.nvfp4:
+                    n_vit = int((b["image_grid_thw"][:, 0] * b["image_grid_thw"][:, 1] * b["image_grid_thw"][:, 2]).sum())
+                    if n_vit % 32 != 0:
+                        raise ValueError(f"--nvfp4 requires ViT patch token count ({n_vit}) % 32 == 0 on SM120 "
+                                         f"(use micro-batch-size divisible by 4 at 256 px, or 448 px)")
+            if self.nvfp4:
+                # Exact Tp_bud % 32 == 0 + fixed Ta gives BOTH static shapes (CUDA-graph capturable!)
+                # AND prefix rows divisible by 32 for SM120 cuBLASLt NVFP4 wgrad_gemm.
+                tp_bud = int(math.ceil((mx_tp + 16) / 32) * 32)
+                self.token_budget = tp_bud + ta_fixed
+            else:
+                self.token_budget = int(math.ceil(mx / 64) * 64) + (64 if self.fp8 else 0)   # fp8: slack to round the prefix stream up to a multiple of 16
             self.sentence_budget = int(math.ceil(ms / 8) * 8)
+        self._te_mods = ([m for m in self.model.modules() if hasattr(m, "is_first_microbatch")]
+                         if (self.fp8 or self.nvfp4) else [])
+        self._micro_idx = 0
         if self.graph == "full":
             from megatron.core.full_cuda_graph import FullCudaGraphWrapper
             self.forward_backward_func = FullCudaGraphWrapper(get_forward_backward_func(),
@@ -354,7 +378,7 @@ class Trainer:
                      "tp": args.tensor_model_parallel_size, "resolution": dict(self.recipe.data.resolution),
                      "lr": lr, "betas": tuple(opt.betas), "wd": wd, "clip": clip, "cuda_graph": self.graph,
                      "recompute": args.recompute_granularity, "fp8": args.fp8_recipe if args.fp8 else None,
-                     "token_budget": self.token_budget}
+                     "nvfp4": self.nvfp4, "token_budget": self.token_budget}
 
     # ---- data ---------------------------------------------------------------------------------
     def _augment(self, b):
@@ -377,10 +401,20 @@ class Trainer:
             return self._augment(next(self.it))
 
     def pack(self, b):
-        """Collated batch -> model inputs: static shapes when a graph or fp8 needs them, exact shapes otherwise."""
+        """Collated batch -> model inputs: static shapes when a graph, fp8 or nvfp4 needs them, exact shapes otherwise."""
         if self.static:
             return pack_batch_static(b, self.token_ids, self.token_budget, self.sentence_budget, pad16=self.fp8)
         return pack_batch(b, self.token_ids)
+
+    def forward_step(self, data_iterator, model):
+        """Micro-batch forward hook with explicit TE `is_first_microbatch` weight-quantization caching across
+        gradient-accumulation steps (MegatronModule.set_is_first_microbatch is a no-op under external te.autocast)."""
+        flag = (self._micro_idx == 0)
+        self._micro_idx += 1
+        for tm in self._te_mods:
+            tm.is_first_microbatch = flag
+        out = model(next(data_iterator))
+        return out, loss_func
 
     # ---- --cuda-graph manual ------------------------------------------------------------------
     def manual_graph(self, batches):

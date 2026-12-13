@@ -50,6 +50,9 @@ def add_common_args(ap: argparse.ArgumentParser) -> argparse.ArgumentParser:
     g.add_argument("--fp8", action="store_true",
                    help="TransformerEngine fp8 GEMMs for the prefix stream and the ViT linears (needs static shapes)")
     g.add_argument("--fp8-recipe", default="delayed", choices=["delayed", "block"])
+    g.add_argument("--nvfp4", action="store_true",
+                   help="TransformerEngine NVFP4BlockScaling (SR + 2D 16x16 weights, pad32 static shapes) "
+                        "for the prefix stream and ViT linears; compatible with --cuda-graph manual/full")
 
     g = ap.add_argument_group("execution")
     g.add_argument("--cuda-graph", default=None, choices=[None, "manual", "full"],
