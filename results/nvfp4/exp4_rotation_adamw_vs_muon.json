@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "seed": 20261211,
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "elapsed_sec": 506.8392210006714
+  },
+  "part_a_in_gemm_rht": {
+    "sanity_checks": {
+      "hadamard_energy_1_over_sqrt_d": 1.0,
+      "hadamard_energy_buggy_1_over_d_single": 0.015625,
+      "hadamard_energy_buggy_1_over_d_roundtrip": 0.000244140625,
+      "group_contamination_no_rot": 0.03882957249879837,
+      "group_contamination_rht64_into_g16": 0.12531353533267975,
+      "group_aligned_rht16_into_g16": 0.07026012241840363,
+      "grid_aligned_no_rot_err": 0.0,
+      "grid_aligned_rht16_err": 0.057710468769073486,
+      "w_hat_vs_w_tilde_mismatch_1d": 0.12903483651351105,
+      "w_hat_vs_w_tilde_mismatch_2d": 0.0
+    },
+    "steps": 400,
+    "ablations": {
+      "bf16_ref": {
+        "final_val_loss": 0.03202678868547082,
+        "weight_flip_rate": 0.00015665690601357102,
+        "delta_vs_bf16": 0.0,
+        "rel_gap_vs_bf16": 0.0
+      },
+      "nvfp4_none": {
+        "final_val_loss": 0.04326141765341163,
+        "weight_flip_rate": 0.0002924177477931759,
+        "delta_vs_bf16": 0.011234628967940807,
+        "rel_gap_vs_bf16": 0.35078849391595346
+      },
+      "fprop_only__random__g16": {
+        "final_val_loss": 0.05368867237120867,
+        "weight_flip_rate": 0.00019446479503433997,
+        "delta_vs_bf16": 0.02166188368573785,
+        "rel_gap_vs_bf16": 0.6763676464248479
+      },
+      "fprop_only__random__g64": {
+        "final_val_loss": 0.04685239586979151,
+        "weight_flip_rate": 0.0004139370486276069,
+        "delta_vs_bf16": 0.014825607184320688,
+        "rel_gap_vs_bf16": 0.4629126988010019
+      },
+      "fprop_only__det_hadamard__g16": {
+        "final_val_loss": 0.05071999877691269,
+        "weight_flip_rate": 0.00023735895022885717,
+        "delta_vs_bf16": 0.01869321009144187,
+        "rel_gap_vs_bf16": 0.5836741945945451
+      },
+      "fprop_only__det_hadamard__g64": {
+        "final_val_loss": 0.03873232705518603,
+        "weight_flip_rate": 0.000422583697460747,
+        "delta_vs_bf16": 0.006705538369715214,
+        "rel_gap_vs_bf16": 0.2093727983648023
+      },
+      "dgrad_only__random__g16": {
+        "final_val_loss": 0.041412345599383116,
+        "weight_flip_rate": 0.0003245883621275425,
+        "delta_vs_bf16": 0.009385556913912296,
+        "rel_gap_vs_bf16": 0.2930533250175695
+      },
+      "dgrad_only__random__g64": {
+        "final_val_loss": 0.033796521835029125,
+        "weight_flip_rate": 0.0004701402605860494,
+        "delta_vs_bf16": 0.0017697331495583057,
+        "rel_gap_vs_bf16": 0.055257901968833914
+      },
+      "dgrad_only__det_hadamard__g16": {
+        "final_val_loss": 0.04892829665914178,
+        "weight_flip_rate": 0.00025181241192816136,
+        "delta_vs_bf16": 0.01690150797367096,
+        "rel_gap_vs_bf16": 0.5277303366146868
+      },
+      "dgrad_only__det_hadamard__g64": {
+        "final_val_loss": 0.021679195808246732,
+        "weight_flip_rate": 0.0004173278939560987,
+        "delta_vs_bf16": -0.010347592877224088,
+        "rel_gap_vs_bf16": -0.32309180226734213
+      },
+      "wgrad_only__random__g16": {
+        "final_val_loss": 0.03608227986842394,
+        "weight_flip_rate": 0.00038536920425637314,
+        "delta_vs_bf16": 0.004055491182953119,
+        "rel_gap_vs_bf16": 0.12662809321225896
+      },
+      "wgrad_only__random__g64": {
+        "final_val_loss": 0.02836030931212008,
+        "weight_flip_rate": 0.00042499967385083436,
+        "delta_vs_bf16": -0.0036664793733507395,
+        "rel_gap_vs_bf16": -0.11448164251990908
+      },
+      "wgrad_only__det_hadamard__g16": {
+        "final_val_loss": 0.019896214827895164,
+        "weight_flip_rate": 0.00040736729327666885,
+        "delta_vs_bf16": -0.012130573857575655,
+        "rel_gap_vs_bf16": -0.37876335266416444
+      },
+      "wgrad_only__det_hadamard__g64": {
+        "final_val_loss": 0.03997280728071928,
+        "weight_flip_rate": 0.00029381647012390505,
+        "delta_vs_bf16": 0.00794601859524846,
+        "rel_gap_vs_bf16": 0.24810538057014841
+      },
+      "fprop_dgrad__random__g16": {
+        "final_val_loss": 0.05794134270399809,
+        "weight_flip_rate": 0.0002405378627978886,
+        "delta_vs_bf16": 0.02591455401852727,
+        "rel_gap_vs_bf16": 0.8091524340148281
+      },
+      "fprop_dgrad__random__g64": {
+        "final_val_loss": 0.047726891934871674,
+        "weight_flip_rate": 0.0002438863183973202,
+        "delta_vs_bf16": 0.015700103249400854,
+        "rel_gap_vs_bf16": 0.4902178424314929
+      },
+      "fprop_dgrad__det_hadamard__g16": {
+        "final_val_loss": 0.04560313280671835,
+        "weight_flip_rate": 0.0003069135969174871,
+        "delta_vs_bf16": 0.01357634412124753,
+        "rel_gap_vs_bf16": 0.42390588249662803
+      },
+      "fprop_dgrad__det_hadamard__g64": {
+        "final_val_loss": 0.03983414685353637,
+        "weight_flip_rate": 0.000420803506373583,
+        "delta_vs_bf16": 0.007807358168065548,
+        "rel_gap_vs_bf16": 0.24377586665775866
+      },
+      "all_3__random__g16": {
+        "final_val_loss": 0.02880059089511633,
+        "weight_flip_rate": 0.0002861023026828965,
+        "delta_vs_bf16": -0.0032261977903544903,
+        "rel_gap_vs_bf16": -0.10073435154671245
+      },
+      "all_3__random__g64": {
+        "final_val_loss": 0.03691684175282717,
+        "weight_flip_rate": 0.0003043704658921342,
+        "delta_vs_bf16": 0.004890053067356348,
+        "rel_gap_vs_bf16": 0.1526863375338894
+      },
+      "all_3__det_hadamard__g16": {
+        "final_val_loss": 0.03569881059229374,
+        "weight_flip_rate": 0.0004559411094912017,
+        "delta_vs_bf16": 0.00367202190682292,
+        "rel_gap_vs_bf16": 0.11465470181494528
+      },
+      "all_3__det_hadamard__g64": {
+        "final_val_loss": 0.04535759659484029,
+        "weight_flip_rate": 0.0002533806781381524,
+        "delta_vs_bf16": 0.013330807909369469,
+        "rel_gap_vs_bf16": 0.416239293932616
+      }
+    }
+  },
+  "part_b_persistent_rotation_adamw_vs_muon": {
+    "theory_checks": {
+      "muon_ns5_fp64_equivariance_rel_err": 2.9030763462295814e-15,
+      "adamw_2d_sign_rot_cosine": 0.7071067811865475,
+      "muon_weak_singular_eps": 0.0001,
+      "muon_exact_polar_amplification": 10000.0,
+      "muon_ns5_amplification": 484.73080386536884
+    },
+    "steps": 200,
+    "training_comparison": {
+      "bf16": {
+        "sgd": {
+          "step0_rel_output_diff": 0.00510774442698994,
+          "orig_val_loss": 0.14217805862426758,
+          "rot_val_loss": 0.14324289560317993,
+          "val_loss_diff": 0.0010648369789123535,
+          "rel_val_loss_diff": 0.007489460674986333,
+          "mean_rel_param_diff": 0.07608838603645524
+        },
+        "adamw": {
+          "step0_rel_output_diff": 0.00510774442698994,
+          "orig_val_loss": 0.3152030408382416,
+          "rot_val_loss": 0.23965197801589966,
+          "val_loss_diff": -0.07555106282234192,
+          "rel_val_loss_diff": 0.23969014582290726,
+          "mean_rel_param_diff": 0.4038751387816596
+        },
+        "muon": {
+          "step0_rel_output_diff": 0.00510774442698994,
+          "orig_val_loss": 0.17252632975578308,
+          "rot_val_loss": 0.17233243584632874,
+          "val_loss_diff": -0.0001938939094543457,
+          "rel_val_loss_diff": 0.0011238511230651528,
+          "mean_rel_param_diff": 0.04688405359016893
+        }
+      },
+      "nvfp4": {
+        "sgd": {
+          "step0_rel_output_diff": 0.2038353042149034,
+          "orig_val_loss": 0.16288305819034576,
+          "rot_val_loss": 0.15561950206756592,
+          "val_loss_diff": -0.007263556122779846,
+          "rel_val_loss_diff": 0.044593687050568674,
+          "mean_rel_param_diff": 0.08039400450120021
+        },
+        "adamw": {
+          "step0_rel_output_diff": 0.2038353042149034,
+          "orig_val_loss": 0.3424270749092102,
+          "rot_val_loss": 0.25929024815559387,
+          "val_loss_diff": -0.08313682675361633,
+          "rel_val_loss_diff": 0.24278695478638454,
+          "mean_rel_param_diff": 0.40691695448046133
+        },
+        "muon": {
+          "step0_rel_output_diff": 0.2038353042149034,
+          "orig_val_loss": 0.197449192404747,
+          "rot_val_loss": 0.19462265074253082,
+          "val_loss_diff": -0.0028265416622161865,
+          "rel_val_loss_diff": 0.01431528601252578,
+          "mean_rel_param_diff": 0.23222569376880478
+        }
+      }
+    }
+  },
+  "part_c_turboquant_jacobians": {
+    "jacobians": {
+      "hard_q_diff_r": {
+        "jacobian_rank": 1,
+        "fro_deviation_from_I": 3.8740437030792236,
+        "jacobian_cosine_vs_I": 0.24899521470069885,
+        "radial_norm_ratio": 0.982106148130068,
+        "radial_cosine": 0.9959810376167297
+      },
+      "naive_ste_diff_r": {
+        "jacobian_rank": 16,
+        "fro_deviation_from_I": 0.09063385426998138,
+        "jacobian_cosine_vs_I": 0.9997437000274658,
+        "radial_norm_ratio": 0.982106148130068,
+        "radial_cosine": 0.9959810376167297
+      },
+      "asymmetric_stopgrad": {
+        "jacobian_rank": 16,
+        "fro_deviation_from_I": 0.98210608959198,
+        "jacobian_cosine_vs_I": 0.9757988452911377,
+        "radial_norm_ratio": 1.9801138627597012,
+        "radial_cosine": 0.9990127086639404
+      },
+      "symmetric_stopgrad_ste": {
+        "jacobian_rank": 16,
+        "fro_deviation_from_I": 0.0,
+        "jacobian_cosine_vs_I": 1.0,
+        "radial_norm_ratio": 1.0,
+        "radial_cosine": 1.0000001192092896
+      }
+    },
+    "training_150step": {
+      "bf16_ref": {
+        "final_val_loss": 0.07734619826078415,
+        "curve": [
+          {
+            "step": 1,
+            "val_loss": 0.4080905020236969
+          },
+          {
+            "step": 30,
+            "val_loss": 0.24142493307590485
+          },
+          {
+            "step": 60,
+            "val_loss": 0.13660946488380432
+          },
+          {
+            "step": 90,
+            "val_loss": 0.1035153865814209
+          },
+          {
+            "step": 120,
+            "val_loss": 0.08926129341125488
+          },
+          {
+            "step": 150,
+            "val_loss": 0.07734619826078415
+          }
+        ]
+      },
+      "hard_q_diff_r": {
+        "final_val_loss": 0.12635448575019836,
+        "curve": [
+          {
+            "step": 1,
+            "val_loss": 0.4083588719367981
+          },
+          {
+            "step": 30,
+            "val_loss": 0.2956954836845398
+          },
+          {
+            "step": 60,
+            "val_loss": 0.1972614824771881
+          },
+          {
+            "step": 90,
+            "val_loss": 0.15702013671398163
+          },
+          {
+            "step": 120,
+            "val_loss": 0.1378854662179947
+          },
+          {
+            "step": 150,
+            "val_loss": 0.12635448575019836
+          }
+        ]
+      },
+      "naive_ste_diff_r": {
+        "final_val_loss": 0.07948431372642517,
+        "curve": [
+          {
+            "step": 1,
+            "val_loss": 0.4072098731994629
+          },
+          {
+            "step": 30,
+            "val_loss": 0.24132713675498962
+          },
+          {
+            "step": 60,
+            "val_loss": 0.13846638798713684
+          },
+          {
+            "step": 90,
+            "val_loss": 0.10518089681863785
+          },
+          {
+            "step": 120,
+            "val_loss": 0.09142139554023743
+          },
+          {
+            "step": 150,
+            "val_loss": 0.07948431372642517
+          }
+        ]
+      },
+      "asymmetric_stopgrad": {
+        "final_val_loss": 0.0832042396068573,
+        "curve": [
+          {
+            "step": 1,
+            "val_loss": 0.4072954058647156
+          },
+          {
+            "step": 30,
+            "val_loss": 0.2462175041437149
+          },
+          {
+            "step": 60,
+            "val_loss": 0.14791752398014069
+          },
+          {
+            "step": 90,
+            "val_loss": 0.11144649982452393
+          },
+          {
+            "step": 120,
+            "val_loss": 0.09490876644849777
+          },
+          {
+            "step": 150,
+            "val_loss": 0.0832042396068573
+          }
+        ]
+      },
+      "symmetric_stopgrad_ste": {
+        "final_val_loss": 0.0789538323879242,
+        "curve": [
+          {
+            "step": 1,
+            "val_loss": 0.40718892216682434
+          },
+          {
+            "step": 30,
+            "val_loss": 0.2413085699081421
+          },
+          {
+            "step": 60,
+            "val_loss": 0.13852578401565552
+          },
+          {
+            "step": 90,
+            "val_loss": 0.10544560849666595
+          },
+          {
+            "step": 120,
+            "val_loss": 0.0918501615524292
+          },
+          {
+            "step": 150,
+            "val_loss": 0.0789538323879242
+          }
+        ]
+      }
+    }
+  }
+}

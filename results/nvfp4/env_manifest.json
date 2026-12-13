@@ -1,0 +1,80 @@
+{
+  "seed": 20261211,
+  "timestamp_utc": "2026-12-10T18:45:53Z",
+  "python_version": "3.12.14",
+  "torch_version": "2.10.0+cu130",
+  "cuda_version": "13.0",
+  "transformer_engine_version": "2.21.0",
+  "megatron_core_version": "0.20.1",
+  "numpy_version": "2.2.6",
+  "scipy_version": "1.15.3",
+  "matplotlib_version": "3.11.2",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "total_memory_mib": 24462.5625,
+    "nvfp4_available": true
+  },
+  "nvfp4_self_checks": {
+    "te_parity": {
+      "1d": {
+        "x_dequant_exact_frac": 1.0,
+        "w_dequant_exact_frac": 0.9893798828125,
+        "y_rel_diff": 0.015966947788954248,
+        "dx_rel_diff": 0.013756876580773658,
+        "dw_rel_diff": 0.0030132313128892136
+      },
+      "2d": {
+        "x_dequant_exact_frac": 1.0,
+        "w_dequant_exact_frac": 0.968353271484375,
+        "y_rel_diff": 0.030889654146388654,
+        "dx_rel_diff": 0.03053234424656751,
+        "dw_rel_diff": 0.0030132313128892136
+      }
+    },
+    "sr_unbiasedness": {
+      "rtn_mse": 0.004153605084866285,
+      "pure_e2m1_sr_mse_by_k": {
+        "1": 0.008182909688912332,
+        "4": 0.0020334684813860804,
+        "16": 0.000487583802168956,
+        "64": 0.00012106484791729599,
+        "256": 3.174227413182962e-05
+      },
+      "pure_e2m1_log_log_slope": -1.0045109975443092,
+      "two_level_nvfp4_sr_mse_by_k": {
+        "1": 0.009285478852689266,
+        "4": 0.0024770556192379445,
+        "16": 0.0007867582316976041,
+        "64": 0.0003657021989056375,
+        "256": 0.0002574722748249769
+      },
+      "two_level_nvfp4_log_log_slope": -0.6552429846912879
+    }
+  },
+  "stage_timings": {
+    "exp1": {
+      "elapsed_sec": 252.76303839683533,
+      "output": "results/nvfp4/exp1_layer_sensitivity.json"
+    },
+    "exp2": {
+      "skipped": true
+    },
+    "exp3": {
+      "elapsed_sec": 31.581094980239868,
+      "output": "results/nvfp4/exp3_spectral_correlation.json"
+    },
+    "exp4": {
+      "elapsed_sec": 508.24950671195984,
+      "output": "results/nvfp4/exp4_rotation_adamw_vs_muon.json"
+    },
+    "exp5": {
+      "elapsed_sec": 94.16289448738098,
+      "output": "results/nvfp4/exp5_gradient_zeroing_outliers.json"
+    }
+  },
+  "total_elapsed_sec": 893.341058254242
+}
