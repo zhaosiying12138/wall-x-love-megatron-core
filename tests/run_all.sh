@@ -27,6 +27,8 @@ step() {   # step NAME COMMAND...
 
 step test_data $PY tests/test_data.py
 step smoke_env $PY tests/smoke_env.py
+step test_nvfp4_quant $PY tests/test_nvfp4_quant.py
+step test_nvfp4_study $PY tests/test_nvfp4_study.py
 [ "$1" = "quick" ] && exit $status
 
 GRAPH=(manual)

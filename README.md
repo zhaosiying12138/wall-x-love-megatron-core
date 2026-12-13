@@ -18,6 +18,7 @@ wall-oss-0.5 / wall-x or by NVIDIA.
 - [Training and scaling to multi-GPU clusters](#training-and-scaling-to-multi-gpu-clusters)
 - [Tests](#tests)
 - [Benchmarks and the paper's numbers](#benchmarks-and-the-papers-numbers)
+- [NVFP4 low-precision VLA training diagnostics (`nvfp4/`)](#nvfp4-low-precision-vla-training-diagnostics-nvfp4)
 - [The baseline measurements](#the-baseline-measurements)
 - [Troubleshooting](#troubleshooting)
 - [Scope and limitations](#scope-and-limitations)
@@ -116,12 +117,17 @@ wall_mcore/            general Megatron-Core VLA training framework (~1,900 line
   training.py            get_model / get_optimizer / forward_step / loss_func / train_step / Trainer (eager, manual, full)
   train.py, bench.py     production training CLI and benchmark CLI sharing the same Trainer
   harness.py             controlled measurement protocol (Phase A/B, torch.profiler kernel filtering, 0.25 s nvidia-smi telemetry)
-tests/                 six-stage correctness gate (tests/run_all.sh runs all of them)
+nvfp4/                 NVFP4 (E2M1) microscaling operators, diagnostics & VLA training ablation suite
+  nvfp4_quant.py         two-level NVFP4 E2M1 quantizer (1D/2D 16x16, RTN/SR, Hadamard/RHT, 3-GEMM, pad32), spectral & grad probes
+  walloss_utils.py       CRN velocity / t-bucket MSE, 10-step Euler ODE rollout & single-layer perturbation harness
+  exp1..exp6_*.py        layer sensitivity, loss-gap recipes, spectral/EoRA/NTK predictors, RHT & AdamW/Muon, dead-zone SR/EF, 1200-step long-horizon runs
+  run_all.py             isolated-subprocess orchestrator recording results/nvfp4/env_manifest.json
+tests/                 correctness gate (tests/run_all.sh runs framework + NVFP4 unit & empirical verification suites)
 scripts/               environment build, data & checkpoint preparation, experiment matrix & trace scripts
 bench/                 four micro-benchmarks: GEMM calibration, padding stats, grad-accum precision, fp8 GEMM micro
-analysis/              results/*.json -> every table, figure, and number of the paper
+analysis/              results/*.json -> paper tables/figures (make_figures.py, gen_numbers.py, trace_busy.py, plot_nvfp4.py)
 configs/libero_t4.yaml upstream TrainConfig recipe for LIBERO-10 fine-tuning
-results/               275 result JSONs (incl. baseline runs, invalid/pitfall archives, recheck runs) + logs
+results/               benchmark JSONs + logs, plus results/nvfp4/ (RTX 5090 NVFP4 empirical study logs)
 requirements/          pinned package lists + environment manifests for torch 2.10 and torch 2.14
 ```
 
@@ -303,6 +309,8 @@ Model, data, and optimizer hyper-parameters come from the recipe (`--config`, up
 | `parity.py` | port vs. upstream model on real LIBERO batches: image embeddings, hidden states, flow loss, and gradients. fp32: rel err ≤ 2e-3 (hidden), grad cosine ≥ 0.99999; bf16: ≤ 2e-2, ≥ 0.9995 |
 | `graph_check.py` | both CUDA-graph modes against eager with the same flow-matching noise: flow loss and every parameter's fp32 `main_grad` (cosine ≥ 0.9999; measured 0.999998 manual / 1.000000 full) |
 | `tp_check.py` | TP = 1 vs. TP = 2 on one GPU (Gloo): fp32 rel err ≤ 1e-3 (measured ≤ 8.1e-5), bf16 ≤ 2e-2 |
+| `test_nvfp4_quant.py` | NVFP4 E2M1 codebook & `a/24` subnormal dead zone, 1D vs. 2D `16×16` forward/backward weight symmetry, orthonormal Sylvester Hadamard / RHT round-trip, unbiased SR `1/K` variance decay, scale-invariant kurtosis, Eckart–Young `rho_k`, Muon `NS5` FP64 equivariance (`< 1e-13`), `pack_batch_pad32`, and SM120 TE `NVFP4BlockScaling` parity |
+| `test_nvfp4_study.py` | End-to-end verification of `results/nvfp4/*.json` (`env_manifest`, `exp1`–`exp6`), strict finiteness, controlled 1,200-step data-order SHA256 checksums, R2 refinement gates, `analysis/plot_nvfp4.py` AST purity, and 13-figure PNG generation |
 
 ## Benchmarks and the paper's numbers
 
@@ -329,6 +337,31 @@ The measurement protocol (`wall_mcore/harness.py`): warm-up → Phase A (per-ste
 | `E5` / `E5F` | training parity: 400 steps × 3 seeds at the exact recipe | `mce_tr_s*`, `mc_muon_tr`, `mcf_tr_s*_t214` |
 | `E7` | depth T1 / T2 / T4 | `mce_T*`, `mcg_T*` |
 | `E8F` | fp8 GEMMs, 256 px and 448 px | `mce_B4s`, `mcf8_*`, `mcb8_*`, `mce_*_B*s` |
+
+## NVFP4 low-precision VLA training diagnostics (`nvfp4/`)
+
+`nvfp4/` extends `wall_mcore` with a hardware-calibrated **NVFP4 (E2M1, `G=16`, FP8 E4M3 block scale + FP32 global scale)** microscaling operator library and six controlled experiments on Blackwell **RTX 5090 (`sm_120`, TransformerEngine 2.21.0 `NVFP4BlockScaling`)**, studying why naive 4-bit training degrades heterogeneous VLA flow-matching policies and how to close the loss and trajectory gap against BF16:
+
+```bash
+# Run the NVFP4 operator unit tests + empirical verification & figure-generation checks (~15 s)
+python tests/test_nvfp4_quant.py && python tests/test_nvfp4_study.py
+
+# Regenerate all 13 diagnostic & long-horizon figures from results/nvfp4/*.json -> paper/nvfp4/
+python analysis/plot_nvfp4.py --out paper/nvfp4
+
+# Re-run the full GPU experiment suite (exp1..exp5, plus 1,200-step exp6 long-horizon validation)
+python -m nvfp4.run_all --include-exp6
+```
+
+| module | scope and key empirical checks (`results/nvfp4/`) |
+|---|---|
+| `nvfp4_quant.py` & `walloss_utils.py` | Two-level E2M1 1D & 2D (`16×16`) quantizers calibrated against TE `NVFP4BlockScaling` (`x_dequant_exact_frac = 1.0`), `1/√d` Sylvester Hadamard & block RHT, 3-GEMM `NVFP4SimulatedLinear`, THD `pack_batch_pad32` (`M % 32 == 0` for SM120 TE `wgrad_gemm`), Common Random Numbers (CRN) `t`-bucket velocity MSE, and 10-step Euler ODE rollout evaluation |
+| `exp1_layer_sensitivity.py` | Single-layer W4A4G4 / W4A16 & native SM120 TE sensitivity probing across all **57** `wall-oss-0.5-T4` modules (32 admissible layers across ViT blocks and LM prefix linears; action expert, `vit_stem`/`vit_merger`, `embed`, and `ActionProcessor` kept in high precision) |
+| `exp2_loss_gap_recipes.py` | Progressive mixed-precision recipe ablations on `WallOssMcore` (LIBERO-10) and a controlled dual-head Cross-Entropy vs. Flow-Matching model isolating high-`t` (`t ≥ 0.75`) velocity MSE and ODE rollout divergence |
+| `exp3_spectral_correlation.py` | Pre-quantization spectral/norm predictors (`kappa`, `stable_rank`, `e_2`, activation-weighted `e_act`, bilateral energy) vs. empirical layer sensitivity, 12 synthetic stress-test matrices (`W1` vs. `W2` E2M1 grid blindness), closed-form EoRA rank-`k` residual `rho_k`, and empirical NTK distillability |
+| `exp4_rotation_adamw_vs_muon.py` | 20-way in-GEMM RHT placement × cadence × group-size (`G=16` vs. `G=64`) ablation, persistent rotation (`W' = U W V^T`) equivariance under SGD / Muon (`NS5` FP64 relative error `2.90e-15`) vs. AdamW basis sensitivity and weak-singular noise amplification, plus spherical-normalization autograd Jacobians (`symmetric stopgrad(r)`) |
+| `exp5_gradient_zeroing_outliers.py` | Real `WallOssMcore` heavy-tailed gradient telemetry (`a/24` subnormal dead-zone zeroing `p_newzero`, raw gradient cosine illusion vs. stateful AdamW/Muon update cosine collapse), `40:1` vs. `1000:1` rotated-code trap, `1/K` unbiased SR variance decay (slope `-1.005`), and Error Feedback |
+| `exp6_long_horizon_training.py` | **1,200-step** controlled training across 6 `WallOssMcore` LIBERO-10 recipes and 6 dual-head CE+Flow recipes (identical data-order SHA256 checksums), out-of-timer tensor kurtosis/SQNR/dead-zone probes, and closed-loop late-stage diagnostics with BF16 cool-down / MS-EDEN scale refinement |
 
 ## The baseline measurements
 
