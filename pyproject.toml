@@ -25,4 +25,4 @@ Homepage = "https://github.com/zhaosiying12138/wall-x-love-megatron-core"
 Issues = "https://github.com/zhaosiying12138/wall-x-love-megatron-core/issues"
 
 [tool.setuptools]
-packages = ["wall_mcore"]
+packages = ["wall_mcore", "nvfp4"]
