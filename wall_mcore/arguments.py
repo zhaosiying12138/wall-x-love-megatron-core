@@ -53,6 +53,14 @@ def add_common_args(ap: argparse.ArgumentParser) -> argparse.ArgumentParser:
     g.add_argument("--nvfp4", action="store_true",
                    help="TransformerEngine NVFP4BlockScaling (SR + 2D 16x16 weights, pad32 static shapes) "
                         "for the prefix stream and ViT linears; compatible with --cuda-graph manual/full")
+    g.add_argument("--hif4", action="store_true",
+                   help="SM120 HiFloat4 (HiF4) native PTX Tensor Core training (coarse-grained recipe via hif4_ops)")
+    g.add_argument("--hif4-recipe", default="all_mot_vit",
+                   choices=["all_mot_vit", "all_linear", "prefix_vit", "attn", "grad_bf16",
+                            "rht_wgrad", "rht_all", "sr_grad", "sr_all", "delayed_s10", "delayed_s4_m125",
+                            "hif4_all_attn_hif8", "hif4_rht_all_attn_hif8",
+                            "hif4_prefix_vit_hif8_action", "hif4_prefix_vit_hif8_action_attn"],
+                   help="coarse-grained HiFloat4 recipe preset when --hif4 is enabled (default: all_mot_vit)")
 
     g = ap.add_argument_group("execution")
     g.add_argument("--cuda-graph", default=None, choices=[None, "manual", "full"],

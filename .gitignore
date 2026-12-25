@@ -25,3 +25,15 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# HiF4 / HiF8 CUDA build artifacts & transient 10k checkpoints
+*.so
+*.o
+hif4_ops/build/
+hif8_ops/build/
+build.ninja
+.ninja_deps
+.ninja_log
+*.partial.json
+results/hif4/*.ref.pt
+results/hif4/ablations/*.ref.pt

@@ -93,7 +93,9 @@ def model_options(args, lm_layers: int, vit_layers: int, fullatt_block_indexes) 
                      recompute_granularity=args.recompute_granularity,
                      recompute_modules=tuple(m for m in args.recompute_modules.split(",") if m),
                      attention_backend=args.attention_backend, fp8=args.fp8, fp8_recipe=args.fp8_recipe,
-                     nvfp4=bool(getattr(args, "nvfp4", False)))
+                     nvfp4=bool(getattr(args, "nvfp4", False)),
+                     hif4=bool(getattr(args, "hif4", False)),
+                     hif4_recipe=str(getattr(args, "hif4_recipe", "all_mot_vit")))
 
 
 def load_model(model_config, opts: McoreOpts, vocab: int, tokens: Dict[str, int], ckpt: str):
@@ -274,8 +276,9 @@ class Trainer:
         self.graph = args.cuda_graph
         self.fp8 = bool(args.fp8)
         self.nvfp4 = bool(getattr(args, "nvfp4", False))
-        if self.fp8 and self.nvfp4:
-            raise ValueError("--fp8 and --nvfp4 are mutually exclusive")
+        self.hif4 = bool(getattr(args, "hif4", False))
+        if sum((self.fp8, self.nvfp4, self.hif4)) > 1:
+            raise ValueError("--fp8, --nvfp4, and --hif4 are mutually exclusive")
         self.static = bool(args.static_shapes or self.graph or self.fp8 or self.nvfp4)
 
         # distributed state first: the model and the data loader both read the parallel state
@@ -359,7 +362,7 @@ class Trainer:
                 self.token_budget = int(math.ceil(mx / 64) * 64) + (64 if self.fp8 else 0)   # fp8: slack to round the prefix stream up to a multiple of 16
             self.sentence_budget = int(math.ceil(ms / 8) * 8)
         self._te_mods = ([m for m in self.model.modules() if hasattr(m, "is_first_microbatch")]
-                         if (self.fp8 or self.nvfp4) else [])
+                         if (self.fp8 or self.nvfp4 or self.hif4) else [])
         self._micro_idx = 0
         if self.graph == "full":
             from megatron.core.full_cuda_graph import FullCudaGraphWrapper
@@ -378,7 +381,8 @@ class Trainer:
                      "tp": args.tensor_model_parallel_size, "resolution": dict(self.recipe.data.resolution),
                      "lr": lr, "betas": tuple(opt.betas), "wd": wd, "clip": clip, "cuda_graph": self.graph,
                      "recompute": args.recompute_granularity, "fp8": args.fp8_recipe if args.fp8 else None,
-                     "nvfp4": self.nvfp4, "token_budget": self.token_budget}
+                     "nvfp4": self.nvfp4, "hif4": getattr(args, "hif4_recipe", "all_mot_vit") if self.hif4 else None,
+                     "token_budget": self.token_budget}
 
     # ---- data ---------------------------------------------------------------------------------
     def _augment(self, b):

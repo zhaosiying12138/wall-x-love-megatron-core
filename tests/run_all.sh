@@ -25,10 +25,22 @@ step() {   # step NAME COMMAND...
     sleep 3    # let the driver finish tearing down the previous process's context (WSL: "device not ready" otherwise)
 }
 
-step test_data $PY tests/test_data.py
-step smoke_env $PY tests/smoke_env.py
-step test_nvfp4_quant $PY tests/test_nvfp4_quant.py
-step test_nvfp4_study $PY tests/test_nvfp4_study.py
+PYTHON="${PYTHON:-$PY}"
+step test_data "$PYTHON" tests/test_data.py
+step smoke_env "$PYTHON" tests/smoke_env.py
+step test_nvfp4_quant "$PYTHON" tests/test_nvfp4_quant.py
+step test_nvfp4_study "$PYTHON" tests/test_nvfp4_study.py
+if "$PYTHON" -c "import hif4_ops" >/dev/null 2>&1; then
+    step test_hif4_ops "$PYTHON" tests/test_hif4_ops.py
+    step test_hif4_training "$PYTHON" tests/test_hif4_training.py
+else
+    echo "=== test_hif4_ops / test_hif4_training SKIPPED (hif4_ops not built for $VENV)"
+fi
+if "$PYTHON" -c "import hif8_ops" >/dev/null 2>&1; then
+    step test_hif8_ops "$PYTHON" tests/test_hif8_ops.py
+else
+    echo "=== test_hif8_ops SKIPPED (hif8_ops not built for $VENV)"
+fi
 [ "$1" = "quick" ] && exit $status
 
 GRAPH=(manual)

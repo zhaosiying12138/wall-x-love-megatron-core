@@ -72,6 +72,8 @@ class McoreOpts:
     fp8: bool = False                   # TransformerEngine fp8 GEMMs for the prefix-stream and ViT linears
     fp8_recipe: str = "delayed"         # delayed (DelayedScaling) | block (Float8BlockScaling)
     nvfp4: bool = False                 # TransformerEngine NVFP4BlockScaling (SR + 2D 16x16) for prefix & ViT linears
+    hif4: bool = False                  # SM120 HiFloat4 (HiF4) native PTX Tensor Core training
+    hif4_recipe: str = "all_mot_vit"    # coarse-grained HiF4 recipe preset
 
 
 def _fp8_ctx(o: McoreOpts):
@@ -437,4 +439,8 @@ class WallOssMcore(MegatronModule):
 def model_provider(model_config, opts: McoreOpts, vocab: int, token_ids: Dict[str, int]) -> WallOssMcore:
     """Megatron-LM's `model_provider_func` hook: the model for this configuration (on CPU; `get_model` in
     training.py moves it to the GPU and loads the checkpoint)."""
-    return WallOssMcore(model_config, opts, vocab, token_ids)
+    model = WallOssMcore(model_config, opts, vocab, token_ids)
+    if opts.hif4:
+        from hif4.hif4_linear import HiF4RecipeConfig, patch_walloss_hif4
+        patch_walloss_hif4(model, HiF4RecipeConfig.from_name(opts.hif4_recipe))
+    return model
